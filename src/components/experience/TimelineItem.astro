@@ -1,0 +1,113 @@
+---
+// TimelineItem.astro — Single entry in experience timeline
+import type { ExperienceItem } from '../../types/index';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Building from '@lucide/astro/icons/building';
+
+interface Props {
+  item: ExperienceItem;
+  isLast?: boolean;
+}
+
+const { item, isLast = false } = Astro.props;
+
+const typeConfig: Record<string, { label: string; colorClass: string }> = {
+  work: { label: 'Work', colorClass: 'bg-indigo-100 text-indigo-700' },
+  internship: { label: 'Internship', colorClass: 'bg-sky-100 text-sky-700' },
+  education: { label: 'Education', colorClass: 'bg-emerald-100 text-emerald-700' },
+  organization: { label: 'Organization', colorClass: 'bg-amber-100 text-amber-700' },
+  freelance: { label: 'Freelance', colorClass: 'bg-violet-100 text-violet-700' },
+};
+
+function formatDateRange(start: string, end?: string, current?: boolean): string {
+  function fmt(str: string): string {
+    const [year, month] = str.split('-');
+    return new Date(Number(year), Number(month) - 1).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+    });
+  }
+  return `${fmt(start)} — ${current ? 'Present' : end ? fmt(end) : 'Present'}`;
+}
+
+const config = typeConfig[item.type] ?? { label: item.type, colorClass: 'bg-slate-100 text-slate-700' };
+---
+
+<div class:list={['relative pl-8', !isLast && 'pb-8']}>
+  <!-- Timeline line -->
+  {!isLast && (
+    <span
+      class="absolute left-3 top-5 w-px h-full bg-slate-200"
+      aria-hidden="true"
+    />
+  )}
+
+  <!-- Timeline dot -->
+  <span
+    class="absolute left-0 top-1 w-6 h-6 rounded-full bg-white border-2 border-indigo-400 flex items-center justify-center"
+    aria-hidden="true"
+  >
+    <span class="w-2 h-2 rounded-full bg-indigo-400" />
+  </span>
+
+  <!-- Content -->
+  <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+    <div class="flex flex-wrap items-start justify-between gap-2">
+      <div>
+        <h3 class="text-base font-bold text-slate-900">{item.title}</h3>
+        <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span class="flex items-center gap-1 text-sm text-slate-600">
+            <Building size={13} class="text-slate-400 shrink-0" />
+            {item.url ? (
+              <a href={item.url} target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 transition-colors">
+                {item.organization}
+              </a>
+            ) : item.organization}
+          </span>
+          {item.location && (
+            <span class="flex items-center gap-1 text-sm text-slate-500">
+              <MapPin size={13} class="text-slate-400 shrink-0" />
+              {item.location}
+            </span>
+          )}
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span
+          class:list={[
+            'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium',
+            config.colorClass,
+          ]}
+        >
+          {config.label}
+        </span>
+        {item.current && (
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-50 text-green-700">
+            Current
+          </span>
+        )}
+      </div>
+    </div>
+
+    <!-- Date range -->
+    <p class="mt-2 text-xs text-slate-400">
+      {formatDateRange(item.startDate, item.endDate, item.current)}
+    </p>
+
+    <!-- Description -->
+    <p class="mt-3 text-sm text-slate-600 leading-relaxed">{item.description}</p>
+
+    <!-- Highlights -->
+    {item.highlights && item.highlights.length > 0 && (
+      <ul class="mt-3 space-y-1" role="list">
+        {item.highlights.map((h) => (
+          <li class="flex items-start gap-2 text-sm text-slate-500">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0" aria-hidden="true" />
+            {h}
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</div>

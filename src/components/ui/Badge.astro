@@ -1,0 +1,24 @@
+---
+// Badge.astro — Inline technology/tag badge
+interface Props {
+  label: string;
+  variant?: 'default' | 'accent' | 'muted';
+}
+
+const { label, variant = 'default' } = Astro.props;
+
+const variantClasses: Record<string, string> = {
+  default: 'bg-slate-100 text-slate-700 border border-slate-200',
+  accent: 'bg-indigo-50 text-indigo-700 border border-indigo-200',
+  muted: 'bg-slate-50 text-slate-500 border border-slate-100',
+};
+---
+
+<span
+  class:list={[
+    'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium',
+    variantClasses[variant],
+  ]}
+>
+  {label}
+</span>

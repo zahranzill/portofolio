@@ -1,0 +1,120 @@
+---
+// index.astro — Home Page (/)
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import Badge from '../components/ui/Badge.astro';
+import ProjectCard from '../components/projects/ProjectCard.astro';
+import { profile } from '../data/profile';
+import { skillCategories } from '../data/skills';
+import { getCollection } from 'astro:content';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Download from '@lucide/astro/icons/download';
+import Mail from '@lucide/astro/icons/mail';
+
+const allProjects = await getCollection('projects');
+const featuredProjects = allProjects
+  .filter((p) => p.data.featured)
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+
+// Top 3 skill categories for overview
+const topCategories = skillCategories.slice(0, 3);
+---
+
+<BaseLayout
+  title="Home"
+  description={`${profile.name} — ${profile.title}. ${profile.bio}`}
+>
+  <!-- ── Hero Section ─────────────────────────────────────────────────────── -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16">
+    <div class="max-w-2xl">
+      <p class="text-sm font-semibold text-indigo-600 tracking-widest uppercase mb-4">
+        Hello, I'm
+      </p>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 tracking-tight leading-tight">
+        {profile.name}
+      </h1>
+      <p class="mt-3 text-xl sm:text-2xl font-medium text-slate-500">
+        {profile.title}
+      </p>
+      <p class="mt-6 text-base text-slate-600 leading-relaxed max-w-xl">
+        {profile.bio}
+      </p>
+
+      <!-- CTAs -->
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Button href="/projects" size="lg" variant="primary">
+          View My Projects
+          <ArrowRight size={18} />
+        </Button>
+        <Button href={profile.cvUrl} size="lg" variant="outline" download>
+          <Download size={18} />
+          Download CV
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Featured Projects ─────────────────────────────────────────────────── -->
+  {featuredProjects.length > 0 && (
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-100">
+      <div class="flex items-end justify-between mb-10">
+        <SectionHeading
+          title="Featured Projects"
+          subtitle="A selection of my recent work."
+        />
+        <Button href="/projects" size="sm" variant="ghost">
+          View all
+          <ArrowRight size={14} />
+        </Button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {featuredProjects.map((project) => (
+          <ProjectCard project={project} />
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- ── Skills Overview ───────────────────────────────────────────────────── -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-100">
+    <div class="flex items-end justify-between mb-10">
+      <SectionHeading
+        title="Skills & Technologies"
+        subtitle="Technologies I work with."
+      />
+      <Button href="/skills" size="sm" variant="ghost">
+        View all
+        <ArrowRight size={14} />
+      </Button>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      {topCategories.flatMap((cat) =>
+        cat.skills.map((skill) => (
+          <Badge label={skill.name} variant={skill.level === 'Expert' || skill.level === 'Advanced' ? 'accent' : 'default'} />
+        ))
+      )}
+    </div>
+  </section>
+
+  <!-- ── Contact CTA ───────────────────────────────────────────────────────── -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-100">
+    <div class="bg-indigo-50 rounded-2xl border border-indigo-100 p-10 text-center">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">
+        Let's Work Together
+      </h2>
+      <p class="mt-3 text-slate-600 max-w-md mx-auto">
+        I'm open to new opportunities, collaborations, and interesting projects.
+      </p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <Button href="/contact" size="lg" variant="primary">
+          <Mail size={18} />
+          Get in Touch
+        </Button>
+        <Button href={profile.github} size="lg" variant="outline" external>
+          View GitHub
+        </Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

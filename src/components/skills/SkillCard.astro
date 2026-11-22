@@ -1,0 +1,53 @@
+---
+// SkillCard.astro — Single skill category card
+import type { SkillCategory } from '../../types/index';
+
+interface Props {
+  category: SkillCategory;
+}
+
+const { category } = Astro.props;
+
+const levelColor: Record<string, string> = {
+  Expert: 'bg-indigo-500',
+  Advanced: 'bg-indigo-400',
+  Intermediate: 'bg-slate-400',
+  Beginner: 'bg-slate-300',
+};
+
+const levelWidth: Record<string, string> = {
+  Expert: 'w-full',
+  Advanced: 'w-4/5',
+  Intermediate: 'w-3/5',
+  Beginner: 'w-2/5',
+};
+---
+
+<div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+  <!-- Category Header -->
+  <h3 class="text-base font-bold text-slate-900 mb-1">{category.category}</h3>
+  <p class="text-xs text-slate-500 mb-5 leading-relaxed">{category.description}</p>
+
+  <!-- Skills List -->
+  <ul class="space-y-3" role="list">
+    {category.skills.map((skill) => (
+      <li>
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-sm font-medium text-slate-700">{skill.name}</span>
+          <span class="text-xs text-slate-400">{skill.level}</span>
+        </div>
+        <!-- Progress bar -->
+        <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden" role="presentation">
+          <div
+            class:list={[
+              'h-full rounded-full transition-all duration-500',
+              levelColor[skill.level] ?? 'bg-slate-300',
+              levelWidth[skill.level] ?? 'w-1/5',
+            ]}
+            aria-hidden="true"
+          />
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>

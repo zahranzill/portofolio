@@ -1,0 +1,34 @@
+---
+// certificates.astro — Certificates Page (/certificates)
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import CertificateCard from '../components/certificates/CertificateCard.astro';
+import { certificates } from '../data/certificates';
+import { profile } from '../data/profile';
+---
+
+<BaseLayout
+  title="Certificates"
+  description={`Professional certifications and credentials earned by ${profile.name}.`}
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <SectionHeading
+      title="Certificates & Credentials"
+      subtitle="Professional certifications and training I've completed."
+    />
+
+    {certificates.length > 0 ? (
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {certificates.map((cert) => (
+          <CertificateCard certificate={cert} />
+        ))}
+      </div>
+    ) : (
+      <div class="py-20 text-center bg-white rounded-xl border border-slate-200">
+        <p class="text-slate-400 text-sm">
+          Certificates will be listed here soon.
+        </p>
+      </div>
+    )}
+  </div>
+</BaseLayout>

@@ -1,0 +1,22 @@
+---
+// SectionHeading.astro — Consistent section title + subtitle
+interface Props {
+  title: string;
+  subtitle?: string;
+  align?: 'left' | 'center';
+}
+
+const { title, subtitle, align = 'left' } = Astro.props;
+const alignClass = align === 'center' ? 'text-center' : 'text-left';
+---
+
+<div class:list={['mb-10', alignClass]}>
+  <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+    {title}
+  </h2>
+  {subtitle && (
+    <p class="mt-3 text-slate-500 max-w-2xl leading-relaxed" class:list={[align === 'center' && 'mx-auto']}>
+      {subtitle}
+    </p>
+  )}
+</div>

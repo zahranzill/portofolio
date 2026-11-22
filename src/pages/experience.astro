@@ -1,0 +1,46 @@
+---
+// experience.astro — Experience Page (/experience)
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import TimelineItem from '../components/experience/TimelineItem.astro';
+import { experiences } from '../data/experience';
+import { profile } from '../data/profile';
+
+type ExperienceType = 'work' | 'internship' | 'organization' | 'freelance' | 'education';
+
+const groups: { label: string; type: ExperienceType; description: string }[] = [
+  { label: 'Work Experience', type: 'work', description: 'Professional positions held.' },
+  { label: 'Internship', type: 'internship', description: 'Internship experience.' },
+  { label: 'Freelance', type: 'freelance', description: 'Independent and freelance projects.' },
+  { label: 'Organizational', type: 'organization', description: 'Roles in student or professional organizations.' },
+  { label: 'Education', type: 'education', description: 'Academic background.' },
+];
+---
+
+<BaseLayout
+  title="Experience"
+  description={`Professional experience, education, and organizational involvement of ${profile.name}.`}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <SectionHeading
+      title="Experience"
+      subtitle="My professional journey, education, and contributions."
+    />
+
+    {groups.map(({ label, type, description }) => {
+      const items = experiences.filter((e) => e.type === type);
+      if (items.length === 0) return null;
+      return (
+        <section class="mb-14">
+          <h2 class="text-xl font-bold text-slate-900 mb-1">{label}</h2>
+          <p class="text-sm text-slate-500 mb-7">{description}</p>
+          <div>
+            {items.map((item, i) => (
+              <TimelineItem item={item} isLast={i === items.length - 1} />
+            ))}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>
