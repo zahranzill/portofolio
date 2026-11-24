@@ -17,21 +17,25 @@ const education = experiences.filter((e) => e.type === 'education');
   title="About"
   description={`Learn more about ${profile.name} — ${profile.title}. Background, education, and professional interests.`}
 >
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
     <!-- Profile Section -->
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+    <section class="reveal grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
       <!-- Photo -->
       <div class="flex justify-center md:justify-start">
-        <div class="relative w-48 h-48 md:w-56 md:h-56 rounded-2xl overflow-hidden border-2 border-slate-200 shadow-sm bg-slate-100 flex items-center justify-center shrink-0">
-          <img
-            src={profile.avatarUrl}
-            alt={`Photo of ${profile.name}`}
-            class="w-full h-full object-cover"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-          />
-          <!-- Fallback initials avatar -->
-          <div class="hidden w-full h-full items-center justify-center text-5xl font-bold text-slate-400">
-            {profile.name.split(' ').map((n: string) => n[0]).join('').slice(0, 2)}
+        <div class="relative group">
+          <!-- Gradient ring behind avatar -->
+          <div class="absolute -inset-1 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-2xl opacity-20 group-hover:opacity-40 blur-sm transition-opacity duration-300" aria-hidden="true"></div>
+          <div class="relative w-48 h-48 md:w-56 md:h-56 rounded-2xl overflow-hidden border-2 border-white shadow-lg bg-slate-100 flex items-center justify-center shrink-0">
+            <img
+              src={profile.avatarUrl}
+              alt={`Photo of ${profile.name}`}
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <!-- Fallback initials avatar -->
+            <div class="hidden w-full h-full items-center justify-center text-5xl font-bold gradient-text">
+              {profile.name.split(' ').map((n: string) => n[0]).join('').slice(0, 2)}
+            </div>
           </div>
         </div>
       </div>
@@ -41,13 +45,13 @@ const education = experiences.filter((e) => e.type === 'education');
         <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
           {profile.name}
         </h1>
-        <p class="mt-1.5 text-lg font-medium text-indigo-600">{profile.title}</p>
+        <p class="mt-2 text-lg font-medium gradient-text">{profile.title}</p>
         <div class="mt-2 flex items-center gap-1.5 text-sm text-slate-500">
           <MapPin size={14} class="text-slate-400" />
           {profile.location}
         </div>
 
-        <p class="mt-5 text-slate-600 leading-relaxed">{profile.bio}</p>
+        <p class="mt-6 text-slate-600 leading-relaxed">{profile.bio}</p>
 
         <p class="mt-4 text-slate-600 leading-relaxed">
           <!-- Add more personal introduction here. Replace with your own story. -->
@@ -56,8 +60,8 @@ const education = experiences.filter((e) => e.type === 'education');
           grown into a deep commitment to crafting experiences that make a real difference.
         </p>
 
-        <div class="mt-6 flex flex-wrap gap-3">
-          <Button href={`mailto:${profile.email}`} size="md" variant="primary">
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button href={`mailto:${profile.email}`} size="md" variant="gradient">
             <Mail size={16} />
             Get in Touch
           </Button>
@@ -69,14 +73,17 @@ const education = experiences.filter((e) => e.type === 'education');
       </div>
     </section>
 
-    <div class="border-t border-slate-100 pt-16 grid grid-cols-1 md:grid-cols-2 gap-12">
+    <!-- Divider -->
+    <div class="h-px bg-gradient-to-r from-transparent via-indigo-200 to-transparent mb-16" aria-hidden="true"></div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
       <!-- Education -->
-      <section>
+      <section class="reveal">
         <SectionHeading title="Education" />
         {education.length > 0 ? (
           <div class="space-y-5">
             {education.map((edu) => (
-              <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+              <div class="gradient-border-card bg-white rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-300">
                 <h3 class="font-bold text-slate-900">{edu.title}</h3>
                 <p class="text-sm text-slate-600 mt-0.5">{edu.organization}</p>
                 {edu.location && (
@@ -95,29 +102,33 @@ const education = experiences.filter((e) => e.type === 'education');
       </section>
 
       <!-- Professional Interests -->
-      <section>
+      <section class="reveal">
         <SectionHeading title="Professional Interests" />
         <div class="space-y-4">
           {[
             {
               title: 'Web Development',
               desc: 'Building modern, performant, and accessible web applications using the latest technologies.',
+              color: 'from-indigo-500 to-blue-500',
             },
             {
               title: 'UI/UX Design',
               desc: 'Creating intuitive user interfaces that balance aesthetics with usability.',
+              color: 'from-purple-500 to-pink-500',
             },
             {
               title: 'Open Source',
               desc: 'Contributing to open source projects and sharing knowledge with the developer community.',
+              color: 'from-emerald-500 to-teal-500',
             },
             {
               title: 'Continuous Learning',
               desc: 'Staying up-to-date with industry trends, new frameworks, and best practices.',
+              color: 'from-amber-500 to-orange-500',
             },
           ].map((interest) => (
-            <div class="flex gap-3">
-              <span class="mt-1.5 w-2 h-2 rounded-full bg-indigo-400 shrink-0" aria-hidden="true" />
+            <div class="flex gap-3 group">
+              <span class:list={['mt-1 w-2 h-8 rounded-full bg-gradient-to-b shrink-0 group-hover:h-full transition-all duration-300', interest.color]} aria-hidden="true" />
               <div>
                 <h4 class="text-sm font-semibold text-slate-900">{interest.title}</h4>
                 <p class="text-sm text-slate-500 leading-relaxed">{interest.desc}</p>

@@ -21,17 +21,19 @@ const groups: { label: string; type: ExperienceType; description: string }[] = [
   title="Experience"
   description={`Professional experience, education, and organizational involvement of ${profile.name}.`}
 >
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-    <SectionHeading
-      title="Experience"
-      subtitle="My professional journey, education, and contributions."
-    />
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="reveal">
+      <SectionHeading
+        title="Experience"
+        subtitle="My professional journey, education, and contributions."
+      />
+    </div>
 
     {groups.map(({ label, type, description }) => {
       const items = experiences.filter((e) => e.type === type);
       if (items.length === 0) return null;
       return (
-        <section class="mb-14">
+        <section class="reveal mb-14">
           <h2 class="text-xl font-bold text-slate-900 mb-1">{label}</h2>
           <p class="text-sm text-slate-500 mb-7">{description}</p>
           <div>

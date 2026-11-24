@@ -5,29 +5,38 @@ import SectionHeading from '../components/ui/SectionHeading.astro';
 import CertificateCard from '../components/certificates/CertificateCard.astro';
 import { certificates } from '../data/certificates';
 import { profile } from '../data/profile';
+import Award from '@lucide/astro/icons/award';
 ---
 
 <BaseLayout
   title="Certificates"
   description={`Professional certifications and credentials earned by ${profile.name}.`}
 >
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-    <SectionHeading
-      title="Certificates & Credentials"
-      subtitle="Professional certifications and training I've completed."
-    />
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="reveal">
+      <SectionHeading
+        title="Certificates & Credentials"
+        subtitle="Professional certifications and training I've completed."
+      />
+    </div>
 
     {certificates.length > 0 ? (
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {certificates.map((cert) => (
-          <CertificateCard certificate={cert} />
+        {certificates.map((cert, i) => (
+          <div class:list={['reveal', `stagger-${Math.min(i + 1, 6)}`]}>
+            <CertificateCard certificate={cert} />
+          </div>
         ))}
       </div>
     ) : (
-      <div class="py-20 text-center bg-white rounded-xl border border-slate-200">
-        <p class="text-slate-400 text-sm">
+      <div class="reveal py-24 text-center bg-white rounded-2xl border border-slate-200">
+        <div class="w-16 h-16 rounded-2xl bg-indigo-50 flex items-center justify-center mx-auto mb-4">
+          <Award size={28} class="text-indigo-400" />
+        </div>
+        <p class="text-slate-500 text-sm font-medium">
           Certificates will be listed here soon.
         </p>
+        <p class="text-slate-400 text-xs mt-1">Check back later for updates.</p>
       </div>
     )}
   </div>

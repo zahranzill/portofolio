@@ -53,11 +53,11 @@ const pageTitle = title === siteMeta.shortName
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- Fonts: Inter from Bunny Fonts (privacy-friendly) -->
+    <!-- Fonts: Inter + JetBrains Mono from Bunny Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net" />
     <link
       rel="stylesheet"
-      href="https://fonts.bunny.net/css?family=inter:300,400,500,600,700&display=swap"
+      href="https://fonts.bunny.net/css?family=inter:300,400,500,600,700|jetbrains-mono:400,500&display=swap"
     />
   </head>
   <body>
@@ -71,5 +71,22 @@ const pageTitle = title === siteMeta.shortName
     </main>
 
     <Footer />
+
+    <!-- Scroll Reveal Observer -->
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+      );
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    </script>
   </body>
 </html>

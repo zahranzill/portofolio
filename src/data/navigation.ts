@@ -11,9 +11,9 @@ export const navLinks: NavLink[] = [
 ];
 
 export const siteMeta = {
-  name: '[Your Name] | Portfolio',
-  shortName: '[Your Name]',
-  description: 'Personal portfolio of [Your Name], an IT / Web Developer specializing in building modern web applications.',
+  name: 'Muhamad Zahran Zillulah, S.Kom. | Portfolio',
+  shortName: 'Zahran',
+  description: 'Personal portfolio of Muhamad Zahran Zillulah, S.Kom., an IT / Web Developer specializing in building modern web applications.',
   url: 'https://your-portfolio.vercel.app',
   ogImage: '/images/og-default.png',
 };

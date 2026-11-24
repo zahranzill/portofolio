@@ -1,22 +1,23 @@
 ---
-// Badge.astro — Inline technology/tag badge
+// Badge.astro — Inline technology/tag badge with gradient variant
 interface Props {
   label: string;
-  variant?: 'default' | 'accent' | 'muted';
+  variant?: 'default' | 'accent' | 'muted' | 'gradient';
 }
 
 const { label, variant = 'default' } = Astro.props;
 
 const variantClasses: Record<string, string> = {
-  default: 'bg-slate-100 text-slate-700 border border-slate-200',
+  default: 'bg-slate-50 text-slate-600 border border-slate-200 hover:border-indigo-200 hover:bg-indigo-50/50 hover:text-indigo-600',
   accent: 'bg-indigo-50 text-indigo-700 border border-indigo-200',
   muted: 'bg-slate-50 text-slate-500 border border-slate-100',
+  gradient: 'bg-gradient-to-r from-indigo-50 to-purple-50 text-indigo-700 border border-indigo-200/60',
 };
 ---
 
 <span
   class:list={[
-    'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium',
+    'inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-medium transition-all duration-200',
     variantClasses[variant],
   ]}
 >

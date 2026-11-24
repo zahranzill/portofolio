@@ -1,5 +1,5 @@
 ---
-// SectionHeading.astro — Consistent section title + subtitle
+// SectionHeading.astro — Consistent section title + subtitle with decorative accent
 interface Props {
   title: string;
   subtitle?: string;
@@ -11,6 +11,14 @@ const alignClass = align === 'center' ? 'text-center' : 'text-left';
 ---
 
 <div class:list={['mb-10', alignClass]}>
+  <!-- Decorative gradient accent bar -->
+  <div
+    class:list={[
+      'w-10 h-1 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 mb-4',
+      align === 'center' && 'mx-auto',
+    ]}
+    aria-hidden="true"
+  ></div>
   <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
     {title}
   </h2>

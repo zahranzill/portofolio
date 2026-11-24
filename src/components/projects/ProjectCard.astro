@@ -1,5 +1,5 @@
 ---
-// ProjectCard.astro — Card for project grid
+// ProjectCard.astro — Card for project grid with gradient border hover
 import { Image } from 'astro:assets';
 import Badge from '../ui/Badge.astro';
 import Button from '../ui/Button.astro';
@@ -18,7 +18,7 @@ const { title, description, technologies, category, liveUrl, githubUrl, thumbnai
 ---
 
 <article
-  class="group bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+  class="gradient-border-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
   data-category={category}
 >
   <!-- Thumbnail -->
@@ -26,7 +26,7 @@ const { title, description, technologies, category, liveUrl, githubUrl, thumbnai
     <Image
       src={thumbnail}
       alt={`Screenshot of ${title}`}
-      class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
       width={800}
       height={450}
     />
@@ -35,12 +35,12 @@ const { title, description, technologies, category, liveUrl, githubUrl, thumbnai
   <!-- Content -->
   <div class="p-5">
     <!-- Category -->
-    <span class="text-xs font-semibold text-indigo-600 uppercase tracking-wider">
+    <span class="text-xs font-semibold text-indigo-500 uppercase tracking-wider">
       {category}
     </span>
 
     <!-- Title -->
-    <h3 class="mt-1.5 text-lg font-bold text-slate-900 leading-snug">
+    <h3 class="mt-1.5 text-lg font-bold text-slate-900 leading-snug group-hover:text-indigo-600 transition-colors duration-200">
       {title}
     </h3>
 
@@ -60,7 +60,7 @@ const { title, description, technologies, category, liveUrl, githubUrl, thumbnai
     </div>
 
     <!-- Actions -->
-    <div class="mt-4 flex items-center gap-2">
+    <div class="mt-4 pt-4 border-t border-slate-100 flex items-center gap-2">
       <Button href={`/projects/${project.id}`} size="sm" variant="primary">
         View Details
         <ArrowRight size={14} />
@@ -68,7 +68,7 @@ const { title, description, technologies, category, liveUrl, githubUrl, thumbnai
       {liveUrl && (
         <Button href={liveUrl} size="sm" variant="outline" external>
           <ExternalLink size={14} />
-          Live Demo
+          Demo
         </Button>
       )}
       {githubUrl && (
@@ -76,7 +76,7 @@ const { title, description, technologies, category, liveUrl, githubUrl, thumbnai
           href={githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors duration-200"
+          class="ml-auto p-2 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-all duration-200"
           aria-label={`GitHub repository for ${title} (opens in new tab)`}
         >
           <IconGithub size={16} />
