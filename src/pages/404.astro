@@ -1,5 +1,5 @@
 ---
-// 404.astro — Custom 404 Not Found Page
+// 404.astro — Custom 404 Page in modern dark tech aesthetic
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/ui/Button.astro';
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
@@ -11,30 +11,35 @@ import Search from '@lucide/astro/icons/search';
   description="The page you are looking for does not exist."
 >
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-32 flex flex-col items-center justify-center text-center">
-    <!-- Animated 404 -->
+    
+    <!-- 404 Glowing Numeric Indicator -->
     <div class="relative mb-6">
-      <p class="text-[8rem] sm:text-[10rem] font-black gradient-text leading-none select-none" aria-hidden="true">404</p>
+      <p class="text-[7rem] sm:text-[9rem] font-black font-mono tracking-tighter gradient-text-indigo leading-none select-none" aria-hidden="true">
+        404
+      </p>
       <div class="absolute inset-0 flex items-center justify-center">
-        <div class="w-20 h-20 rounded-full bg-indigo-50 flex items-center justify-center animate-float">
-          <Search size={32} class="text-indigo-400" />
+        <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shadow-xl backdrop-blur-md animate-float-slow">
+          <Search size={28} />
         </div>
       </div>
     </div>
 
-    <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-white">
       Page Not Found
     </h1>
-    <p class="mt-3 text-slate-500 max-w-sm">
-      Sorry, the page you're looking for doesn't exist or has been moved.
+    <p class="mt-3 text-sm text-slate-400 max-w-sm leading-relaxed">
+      The route you requested could not be resolved. It might have been moved or doesn't exist.
     </p>
+
     <div class="mt-8 flex flex-wrap gap-3 justify-center">
       <Button href="/" size="md" variant="gradient">
-        <ArrowLeft size={16} />
-        Go Home
+        <ArrowLeft size={15} />
+        <span>Return to Home</span>
       </Button>
       <Button href="/projects" size="md" variant="outline">
-        View Projects
+        <span>Browse Projects</span>
       </Button>
     </div>
+
   </div>
 </BaseLayout>

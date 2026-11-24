@@ -2,60 +2,51 @@
 
 @theme {
   /* ── Colors ── */
-  --color-background: #fafbfc;
-  --color-surface: #ffffff;
-  --color-surface-hover: #f1f5f9;
-  --color-border: #e2e8f0;
-  --color-border-subtle: #f1f5f9;
+  --color-background: #090d16;
+  --color-surface: #0f172a;
+  --color-surface-card: rgba(15, 23, 42, 0.75);
+  --color-surface-hover: #1e293b;
+  --color-border: #1e293b;
+  --color-border-subtle: #334155;
 
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #475569;
-  --color-text-muted: #94a3b8;
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
 
   --color-accent: #6366f1;
   --color-accent-hover: #4f46e5;
-  --color-accent-light: #eef2ff;
+  --color-accent-light: #312e81;
   --color-accent-foreground: #ffffff;
 
-  --color-accent-2: #8b5cf6;
-  --color-accent-3: #a78bfa;
+  --color-accent-purple: #8b5cf6;
+  --color-accent-cyan: #06b6d4;
+  --color-accent-emerald: #10b981;
 
-  --color-success: #16a34a;
-  --color-warning: #d97706;
-  --color-error: #dc2626;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
 
   /* ── Typography ── */
-  --font-family-sans: "Inter", "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-family-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
-
-  /* ── Spacing ── */
-  --spacing-section: 5rem;
-  --spacing-section-sm: 3rem;
+  --font-family-sans: "Inter", "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "JetBrains Mono", "Fira Code", monospace;
 
   /* ── Border Radius ── */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-2xl: 20px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
   --radius-full: 9999px;
 
   /* ── Shadows ── */
-  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.04), 0 1px 2px -1px rgb(0 0 0 / 0.04);
-  --shadow-hover: 0 8px 30px -4px rgb(99 102 241 / 0.12), 0 4px 10px -4px rgb(0 0 0 / 0.06);
-  --shadow-nav: 0 1px 0 0 rgb(0 0 0 / 0.04);
-  --shadow-glow: 0 0 20px rgb(99 102 241 / 0.15);
-
-  /* ── Transitions ── */
-  --transition-fast: 150ms ease;
-  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+  --shadow-glow-indigo: 0 0 35px -5px rgba(99, 102, 241, 0.25);
+  --shadow-glow-purple: 0 0 35px -5px rgba(139, 92, 246, 0.25);
+  --shadow-glow-cyan: 0 0 35px -5px rgba(6, 182, 212, 0.25);
 }
 
 /* ── Base Styles ── */
-*,
-*::before,
-*::after {
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
@@ -65,33 +56,120 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: #090d16;
+  color: #f8fafc;
 }
 
 body {
-  background-color: var(--color-background);
-  color: var(--color-text-primary);
+  background-color: #090d16;
+  color: #f8fafc;
   line-height: 1.6;
   min-height: 100vh;
   position: relative;
+  overflow-x: hidden;
 }
 
-/* ── Dot Grid Background ── */
-body::before {
-  content: '';
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #090d16;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 5px;
+  border: 2px solid #090d16;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* ── Background Grid Pattern ── */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+/* ── Aurora Ambient Lighting ── */
+.aurora-bg {
   position: fixed;
   inset: 0;
-  z-index: -1;
-  background-image: radial-gradient(circle, #cbd5e1 0.8px, transparent 0.8px);
-  background-size: 28px 28px;
-  opacity: 0.35;
   pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
 }
 
-/* ── Focus Styles (Accessibility) ── */
+.aurora-blob {
+  position: absolute;
+  filter: blur(100px);
+  border-radius: 50%;
+  opacity: 0.28;
+  mix-blend-mode: screen;
+}
+
+.aurora-1 {
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, #6366f1 0%, transparent 70%);
+  top: -100px;
+  left: 10%;
+  animation: aurora-float-1 18s ease-in-out infinite alternate;
+}
+
+.aurora-2 {
+  width: 650px;
+  height: 650px;
+  background: radial-gradient(circle, #8b5cf6 0%, transparent 70%);
+  top: 30%;
+  right: -100px;
+  animation: aurora-float-2 22s ease-in-out infinite alternate;
+}
+
+.aurora-3 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+  bottom: 5%;
+  left: 20%;
+  animation: aurora-float-3 20s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-float-1 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(60px, 80px) scale(1.15); }
+  100% { transform: translate(-40px, 40px) scale(0.9); }
+}
+
+@keyframes aurora-float-2 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-80px, -60px) scale(1.1); }
+  100% { transform: translate(40px, 50px) scale(0.95); }
+}
+
+@keyframes aurora-float-3 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(70px, -50px) scale(1.2); }
+  100% { transform: translate(-50px, -30px) scale(0.85); }
+}
+
+/* ── Interactive Spotlight Cursor ── */
+#spotlight-cursor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(600px circle at var(--mouse-x, 50vw) var(--mouse-y, 50vh), rgba(99, 102, 241, 0.08), transparent 80%);
+  transition: opacity 0.3s ease;
+}
+
+/* ── Focus Styles ── */
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid #818cf8;
   outline-offset: 2px;
-  border-radius: var(--radius-sm);
+  border-radius: 8px;
 }
 
 /* ── Skip to content ── */
@@ -100,63 +178,114 @@ body::before {
   transform: translateY(-100%);
   left: 1rem;
   top: 1rem;
-  background: var(--color-accent);
+  background: #6366f1;
   color: white;
   padding: 0.5rem 1rem;
-  border-radius: var(--radius-md);
+  border-radius: 8px;
   font-weight: 600;
   z-index: 9999;
-  transition: transform var(--transition-fast);
+  transition: transform 150ms ease;
 }
-
 .skip-to-content:focus {
   transform: translateY(0);
 }
 
-/* ── Smooth image rendering ── */
-img {
-  max-width: 100%;
-  height: auto;
-}
-
-/* ── Gradient Text Utility ── */
-.gradient-text {
-  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a78bfa 100%);
+/* ── Gradient Typography ── */
+.gradient-text-indigo {
+  background: linear-gradient(135deg, #a5b4fc 0%, #818cf8 40%, #c084fc 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* ── Gradient Border Card ── */
-.gradient-border-card {
-  position: relative;
-  background: white;
-  border-radius: 16px;
-  overflow: hidden;
-}
-.gradient-border-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #e2e8f0 0%, #e2e8f0 100%);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  pointer-events: none;
-  transition: background 0.3s ease;
-}
-.gradient-border-card:hover::before {
-  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a78bfa 100%);
+.gradient-text-hero {
+  background: linear-gradient(135deg, #ffffff 20%, #cbd5e1 60%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-/* ── Scroll Reveal Animation ── */
-@keyframes fadeUp {
+.gradient-text-cyan {
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Modern Glass Card ── */
+.glass-card {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(129, 140, 248, 0.3);
+  box-shadow: 0 12px 40px -10px rgba(99, 102, 241, 0.25);
+  transform: translateY(-3px);
+}
+
+/* ── Border Beam Effect ── */
+.border-beam-card {
+  position: relative;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(16px);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.border-beam-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 21px;
+  padding: 1px;
+  background: linear-gradient(90deg, transparent, rgba(129, 140, 248, 0.4), transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.border-beam-card:hover::before {
+  opacity: 1;
+}
+
+/* ── Animations ── */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1.5deg); }
+}
+
+@keyframes float-badge {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+.animate-float-badge {
+  animation: float-badge 5s ease-in-out infinite;
+}
+
+.animate-float-badge-delay {
+  animation: float-badge 6s ease-in-out infinite 2s;
+}
+
+/* ── Scroll Reveal ── */
+@keyframes revealFadeUp {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(28px);
   }
   to {
     opacity: 1;
@@ -168,44 +297,23 @@ img {
   opacity: 0;
 }
 .reveal.revealed {
-  animation: fadeUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: revealFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* ── Stagger children delay ── */
-.stagger-1 { animation-delay: 0.05s; }
-.stagger-2 { animation-delay: 0.10s; }
-.stagger-3 { animation-delay: 0.15s; }
-.stagger-4 { animation-delay: 0.20s; }
-.stagger-5 { animation-delay: 0.25s; }
-.stagger-6 { animation-delay: 0.30s; }
+.stagger-1 { animation-delay: 0.08s; }
+.stagger-2 { animation-delay: 0.16s; }
+.stagger-3 { animation-delay: 0.24s; }
+.stagger-4 { animation-delay: 0.32s; }
+.stagger-5 { animation-delay: 0.40s; }
+.stagger-6 { animation-delay: 0.48s; }
 
-/* ── Floating decoration animation ── */
-@keyframes float {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-12px) rotate(3deg); }
-}
-
-@keyframes float-reverse {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(12px) rotate(-3deg); }
-}
-
-.animate-float { animation: float 6s ease-in-out infinite; }
-.animate-float-reverse { animation: float-reverse 7s ease-in-out infinite; }
-
-/* ── Shimmer effect for loading/decorative ── */
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-/* ── Prose styles for project detail pages ── */
+/* ── Prose for detail pages ── */
 .prose h2 {
   font-size: 1.5rem;
   font-weight: 700;
   margin-top: 2rem;
   margin-bottom: 0.75rem;
-  color: var(--color-text-primary);
+  color: #f8fafc;
 }
 
 .prose h3 {
@@ -213,12 +321,12 @@ img {
   font-weight: 600;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
-  color: var(--color-text-primary);
+  color: #f8fafc;
 }
 
 .prose p {
   margin-bottom: 1rem;
-  color: var(--color-text-secondary);
+  color: #94a3b8;
   line-height: 1.75;
 }
 
@@ -230,24 +338,25 @@ img {
 
 .prose ul li {
   margin-bottom: 0.25rem;
-  color: var(--color-text-secondary);
+  color: #94a3b8;
 }
 
 .prose a {
-  color: var(--color-accent);
+  color: #818cf8;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .prose a:hover {
-  color: var(--color-accent-hover);
+  color: #a5b4fc;
 }
 
 .prose code {
   font-family: var(--font-family-mono);
   font-size: 0.875em;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   padding: 0.125rem 0.375rem;
-  border-radius: var(--radius-sm);
+  border-radius: 6px;
+  color: #38bdf8;
 }

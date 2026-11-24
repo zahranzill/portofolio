@@ -1,134 +1,155 @@
 ---
-// Navbar.astro — Glassmorphism sticky navigation bar with active state and mobile menu
-import { navLinks } from '../../data/navigation';
-import { profile } from '../../data/profile';
+// Navbar.astro — Modern glassmorphism floating navbar with active state & quick contact CTA
+import { navLinks } from "../../data/navigation";
+import { profile } from "../../data/profile";
+import ArrowRight from '@lucide/astro/icons/arrow-right';
 
 const currentPath = Astro.url.pathname;
 
 function isActive(href: string): boolean {
-  if (href === '/') return currentPath === '/';
+  if (href === "/") return currentPath === "/";
   return currentPath.startsWith(href);
 }
 ---
 
-<header class="sticky top-0 z-50 bg-white/70 backdrop-blur-xl border-b border-slate-200/60">
-  <!-- Top accent gradient line -->
-  <div class="h-[2px] bg-gradient-to-r from-indigo-500 via-purple-500 to-violet-400"></div>
-
-  <nav
-    class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"
-    aria-label="Main navigation"
-  >
-    <!-- Logo / Name -->
+<header class="sticky top-0 z-50 py-3 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-6xl mx-auto flex items-center justify-between px-4 sm:px-6 h-14 rounded-2xl bg-slate-900/70 border border-slate-800/80 shadow-2xl backdrop-blur-xl">
+    
+    <!-- Logo / Personal Brand -->
     <a
       href="/"
-      class="font-bold text-lg tracking-tight hover:opacity-80 transition-opacity duration-200 focus-visible:outline-indigo-500"
+      class="group flex items-center gap-2 font-bold text-base tracking-tight focus-visible:outline-indigo-400"
       aria-label={`${profile.name} — Home`}
     >
-      <span class="gradient-text">Zahran</span><span class="text-slate-400">.</span>
+      <span class="w-7 h-7 rounded-lg bg-gradient-to-tr from-indigo-600 via-purple-600 to-cyan-500 flex items-center justify-center text-white text-xs font-black shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+        Z
+      </span>
+      <span class="text-white group-hover:text-indigo-300 transition-colors">
+        Zahran<span class="text-indigo-400">.</span>
+      </span>
     </a>
 
-    <!-- Desktop Nav Links -->
-    <ul class="hidden md:flex items-center gap-1" role="list">
-      {navLinks.map((link) => (
-        <li>
+    <!-- Desktop Navigation Links -->
+    <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
+      {navLinks.map((link) => {
+        const active = isActive(link.href);
+        return (
           <a
             href={link.href}
             class:list={[
-              'relative px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-200',
-              isActive(link.href)
-                ? 'text-indigo-600 bg-indigo-50/80'
-                : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50',
+              'relative px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all duration-200',
+              active
+                ? 'text-white bg-indigo-500/15 border border-indigo-500/30 shadow-sm'
+                : 'text-slate-400 hover:text-white hover:bg-slate-800/60',
             ]}
-            aria-current={isActive(link.href) ? 'page' : undefined}
+            aria-current={active ? 'page' : undefined}
           >
             {link.label}
+            {active && (
+              <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-3 h-0.5 bg-indigo-400 rounded-full" />
+            )}
           </a>
-        </li>
-      ))}
-    </ul>
+        );
+      })}
+    </nav>
 
-    <!-- Mobile Hamburger Button -->
-    <button
-      id="mobile-menu-btn"
-      type="button"
-      class="md:hidden p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors duration-200"
-      aria-label="Open navigation menu"
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-    >
-      <!-- Hamburger icon -->
-      <svg id="icon-menu" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="4" y1="6" x2="20" y2="6"/>
-        <line x1="4" y1="12" x2="20" y2="12"/>
-        <line x1="4" y1="18" x2="20" y2="18"/>
-      </svg>
-      <!-- Close icon -->
-      <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="hidden">
-        <line x1="18" y1="6" x2="6" y2="18"/>
-        <line x1="6" y1="6" x2="18" y2="18"/>
-      </svg>
-    </button>
-  </nav>
+    <!-- Right Side: Let's Talk CTA & Mobile Trigger -->
+    <div class="flex items-center gap-2">
+      <!-- Let's Talk Button -->
+      <a
+        href="/contact"
+        class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs font-semibold shadow-md shadow-indigo-600/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+      >
+        <span>Let's Talk</span>
+        <ArrowRight size={13} />
+      </a>
 
-  <!-- Mobile Menu -->
+      <!-- Mobile Hamburger Button -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg id="icon-menu" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="6" x2="20" y2="6"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="18" x2="20" y2="18"/>
+        </svg>
+        <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Menu -->
   <div
     id="mobile-menu"
-    class="hidden md:hidden border-t border-slate-200/60 bg-white/90 backdrop-blur-xl"
+    class="hidden md:hidden mt-2 max-w-6xl mx-auto rounded-2xl bg-slate-900/95 border border-slate-800 shadow-2xl p-4 backdrop-blur-xl"
     aria-label="Mobile navigation"
   >
-    <ul class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-1" role="list">
+    <ul class="flex flex-col gap-1.5" role="list">
       {navLinks.map((link) => (
         <li>
           <a
             href={link.href}
             class:list={[
-              'block px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200',
+              'block px-3 py-2 rounded-xl text-sm font-medium transition-colors',
               isActive(link.href)
-                ? 'bg-indigo-50 text-indigo-600'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50',
+                ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30'
+                : 'text-slate-300 hover:text-white hover:bg-slate-800/60',
             ]}
-            aria-current={isActive(link.href) ? 'page' : undefined}
+            aria-current={isActive(link.href) ? "page" : undefined}
           >
             {link.label}
           </a>
         </li>
       ))}
+      <li class="pt-2 border-t border-slate-800 mt-1">
+        <a
+          href="/contact"
+          class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-sm font-semibold shadow-md"
+        >
+          <span>Get in Touch</span>
+          <ArrowRight size={15} />
+        </a>
+      </li>
     </ul>
   </div>
 </header>
 
 <script>
-  const btn = document.getElementById('mobile-menu-btn');
-  const menu = document.getElementById('mobile-menu');
-  const iconMenu = document.getElementById('icon-menu');
-  const iconClose = document.getElementById('icon-close');
+  const btn = document.getElementById("mobile-menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  const iconMenu = document.getElementById("icon-menu");
+  const iconClose = document.getElementById("icon-close");
 
-  btn?.addEventListener('click', () => {
-    const isOpen = menu?.classList.contains('hidden') === false;
+  btn?.addEventListener("click", () => {
+    const isOpen = menu?.classList.contains("hidden") === false;
 
     if (isOpen) {
       menu?.classList.add('hidden');
       btn.setAttribute('aria-expanded', 'false');
-      btn.setAttribute('aria-label', 'Open navigation menu');
       iconMenu?.classList.remove('hidden');
       iconClose?.classList.add('hidden');
     } else {
       menu?.classList.remove('hidden');
       btn.setAttribute('aria-expanded', 'true');
-      btn.setAttribute('aria-label', 'Close navigation menu');
       iconMenu?.classList.add('hidden');
       iconClose?.classList.remove('hidden');
     }
   });
 
-  // Close menu when a link is clicked
-  menu?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      menu.classList.add('hidden');
-      btn?.setAttribute('aria-expanded', 'false');
-      iconMenu?.classList.remove('hidden');
-      iconClose?.classList.add('hidden');
+  menu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      menu.classList.add("hidden");
+      btn?.setAttribute("aria-expanded", "false");
+      iconMenu?.classList.remove("hidden");
+      iconClose?.classList.add("hidden");
     });
   });
 </script>

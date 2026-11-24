@@ -1,31 +1,32 @@
 ---
 // experience.astro — Experience Page (/experience)
-import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionHeading from '../components/ui/SectionHeading.astro';
-import TimelineItem from '../components/experience/TimelineItem.astro';
-import { experiences } from '../data/experience';
-import { profile } from '../data/profile';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import TimelineItem from "../components/experience/TimelineItem.astro";
+import { experiences } from "../data/experience";
+import { profile } from "../data/profile";
 
-type ExperienceType = 'work' | 'internship' | 'organization' | 'freelance' | 'education';
+type ExperienceType =
+  "work" | "internship" | "organization" | "freelance" | "education";
 
 const groups: { label: string; type: ExperienceType; description: string }[] = [
-  { label: 'Work Experience', type: 'work', description: 'Professional positions held.' },
-  { label: 'Internship', type: 'internship', description: 'Internship experience.' },
-  { label: 'Freelance', type: 'freelance', description: 'Independent and freelance projects.' },
-  { label: 'Organizational', type: 'organization', description: 'Roles in student or professional organizations.' },
-  { label: 'Education', type: 'education', description: 'Academic background.' },
+  { label: 'Work Experience', type: 'work', description: 'Professional software engineering positions.' },
+  { label: 'Internships', type: 'internship', description: 'Industry training and internship contributions.' },
+  { label: 'Freelance & Independent', type: 'freelance', description: 'Direct client projects and contract development.' },
+  { label: 'Organizational Leadership', type: 'organization', description: 'Technology and academic leadership roles.' },
+  { label: 'Education & Academics', type: 'education', description: 'Formal university degree and foundational studies.' },
 ];
 ---
 
 <BaseLayout
   title="Experience"
-  description={`Professional experience, education, and organizational involvement of ${profile.name}.`}
+  description={`Professional experience timeline, roles, and academic history of ${profile.name}.`}
 >
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
     <div class="reveal">
       <SectionHeading
-        title="Experience"
-        subtitle="My professional journey, education, and contributions."
+        title="Experience & Career"
+        subtitle="A chronological journey through my professional roles, education, and contributions."
       />
     </div>
 
@@ -34,8 +35,10 @@ const groups: { label: string; type: ExperienceType; description: string }[] = [
       if (items.length === 0) return null;
       return (
         <section class="reveal mb-14">
-          <h2 class="text-xl font-bold text-slate-900 mb-1">{label}</h2>
-          <p class="text-sm text-slate-500 mb-7">{description}</p>
+          <div class="mb-6">
+            <h2 class="text-xl sm:text-2xl font-bold text-white">{label}</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">{description}</p>
+          </div>
           <div>
             {items.map((item, i) => (
               <TimelineItem item={item} isLast={i === items.length - 1} />

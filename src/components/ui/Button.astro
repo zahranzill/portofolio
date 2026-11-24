@@ -1,61 +1,64 @@
 ---
-// Button.astro — Reusable CTA button with gradient variant
+// Button.astro — Reusable interactive CTA button component with modern tech variants
 interface Props {
   href?: string;
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'gradient';
-  size?: 'sm' | 'md' | 'lg';
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "gradient";
+  size?: "sm" | "md" | "lg";
   external?: boolean;
   download?: string | boolean;
-  type?: 'button' | 'submit' | 'reset';
+  type?: "button" | "submit" | "reset";
   class?: string;
 }
 
 const {
   href,
-  variant = 'primary',
-  size = 'md',
+  variant = "primary",
+  size = "md",
   external = false,
   download,
-  type = 'button',
-  class: className = '',
+  type = "button",
+  class: className = "",
 } = Astro.props;
 
 const baseClasses =
-  'inline-flex items-center justify-center gap-2 font-semibold rounded-xl transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 cursor-pointer';
+  "relative inline-flex items-center justify-center gap-2 font-medium rounded-xl transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 cursor-pointer overflow-hidden";
 
 const variantClasses: Record<string, string> = {
   primary:
-    'bg-indigo-600 text-white hover:bg-indigo-700 active:bg-indigo-800 shadow-sm hover:shadow-md',
+    "bg-indigo-600 text-white hover:bg-indigo-500 active:bg-indigo-700 shadow-lg shadow-indigo-600/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5",
   secondary:
-    'bg-slate-900 text-white hover:bg-slate-800 active:bg-slate-950 shadow-sm',
+    "bg-slate-800 text-slate-100 border border-slate-700/80 hover:bg-slate-700 hover:text-white shadow-sm hover:-translate-y-0.5",
   outline:
-    'border border-slate-200 text-slate-700 hover:border-indigo-300 hover:text-indigo-600 hover:bg-indigo-50/50 active:bg-indigo-100',
+    "border border-slate-700/80 bg-slate-900/60 text-slate-200 hover:bg-slate-800 hover:border-slate-600 hover:text-white hover:-translate-y-0.5 backdrop-blur-sm",
   ghost:
-    'text-slate-500 hover:text-indigo-600 hover:bg-indigo-50/50 active:bg-indigo-100',
+    "text-slate-400 hover:text-white hover:bg-slate-800/60 active:bg-slate-800",
   gradient:
-    'bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:from-indigo-700 hover:to-purple-700 shadow-md hover:shadow-lg',
+    "bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-500 text-white shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-[1.02] active:scale-[0.98] font-semibold",
 };
 
 const sizeClasses: Record<string, string> = {
-  sm: 'px-3.5 py-1.5 text-sm',
-  md: 'px-5 py-2.5 text-sm',
-  lg: 'px-7 py-3.5 text-base',
+  sm: "px-3 py-1.5 text-xs",
+  md: "px-4 py-2 text-sm",
+  lg: "px-6 py-3 text-base",
 };
 
-const classes = [baseClasses, variantClasses[variant], sizeClasses[size], className].join(' ');
+const classes = [
+  baseClasses,
+  variantClasses[variant],
+  sizeClasses[size],
+  className,
+].join(" ");
 const externalProps = external
-  ? { target: '_blank', rel: 'noopener noreferrer' }
+  ? { target: "_blank", rel: "noopener noreferrer" }
   : {};
 ---
 
-{
-  href ? (
-    <a href={href} class={classes} {...externalProps} download={download}>
-      <slot />
-    </a>
-  ) : (
-    <button type={type} class={classes}>
-      <slot />
-    </button>
-  )
-}
+{href ? (
+  <a href={href} class={classes} {...externalProps} download={download}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class={classes}>
+    <slot />
+  </button>
+)}

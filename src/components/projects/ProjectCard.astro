@@ -1,5 +1,5 @@
 ---
-// ProjectCard.astro — Card for project grid with gradient border hover
+// ProjectCard.astro — Modern dark glass card with border beam hover
 import { Image } from 'astro:assets';
 import Badge from '../ui/Badge.astro';
 import Button from '../ui/Button.astro';
@@ -18,70 +18,84 @@ const { title, description, technologies, category, liveUrl, githubUrl, thumbnai
 ---
 
 <article
-  class="gradient-border-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+  class="group relative rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-indigo-500/40 shadow-xl overflow-hidden backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-indigo-500/10"
   data-category={category}
 >
-  <!-- Thumbnail -->
-  <div class="aspect-video bg-slate-100 overflow-hidden">
+  <!-- Thumbnail Container -->
+  <div class="relative aspect-video bg-slate-950 overflow-hidden border-b border-slate-800/80">
     <Image
       src={thumbnail}
       alt={`Screenshot of ${title}`}
-      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
       width={800}
       height={450}
     />
+    <!-- Category Pill (Overlay) -->
+    <div class="absolute top-3 left-3 z-10">
+      <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-medium tracking-wide bg-slate-950/80 border border-slate-700/60 text-cyan-300 backdrop-blur-md shadow-lg">
+        {category}
+      </span>
+    </div>
   </div>
 
   <!-- Content -->
-  <div class="p-5">
-    <!-- Category -->
-    <span class="text-xs font-semibold text-indigo-500 uppercase tracking-wider">
-      {category}
-    </span>
+  <div class="p-5 sm:p-6 flex flex-col justify-between">
+    <div>
+      <!-- Title -->
+      <h3 class="text-lg font-bold text-white group-hover:text-indigo-300 transition-colors duration-200">
+        <a href={`/projects/${project.id}`} class="hover:underline focus-visible:outline-indigo-400">
+          {title}
+        </a>
+      </h3>
 
-    <!-- Title -->
-    <h3 class="mt-1.5 text-lg font-bold text-slate-900 leading-snug group-hover:text-indigo-600 transition-colors duration-200">
-      {title}
-    </h3>
+      <!-- Description -->
+      <p class="mt-2 text-sm text-slate-400 leading-relaxed line-clamp-2">
+        {description}
+      </p>
 
-    <!-- Description -->
-    <p class="mt-2 text-sm text-slate-500 leading-relaxed line-clamp-2">
-      {description}
-    </p>
-
-    <!-- Tech Stack -->
-    <div class="mt-3 flex flex-wrap gap-1.5">
-      {technologies.slice(0, 4).map((tech) => (
-        <Badge label={tech} />
-      ))}
-      {technologies.length > 4 && (
-        <Badge label={`+${technologies.length - 4}`} variant="muted" />
-      )}
+      <!-- Tech Stack Badges -->
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        {technologies.slice(0, 4).map((tech) => (
+          <Badge label={tech} variant="default" />
+        ))}
+        {technologies.length > 4 && (
+          <Badge label={`+${technologies.length - 4}`} variant="muted" />
+        )}
+      </div>
     </div>
 
-    <!-- Actions -->
-    <div class="mt-4 pt-4 border-t border-slate-100 flex items-center gap-2">
+    <!-- Actions Bar -->
+    <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between">
       <Button href={`/projects/${project.id}`} size="sm" variant="primary">
-        View Details
-        <ArrowRight size={14} />
+        <span>View Details</span>
+        <ArrowRight size={13} />
       </Button>
-      {liveUrl && (
-        <Button href={liveUrl} size="sm" variant="outline" external>
-          <ExternalLink size={14} />
-          Demo
-        </Button>
-      )}
-      {githubUrl && (
-        <a
-          href={githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="ml-auto p-2 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-all duration-200"
-          aria-label={`GitHub repository for ${title} (opens in new tab)`}
-        >
-          <IconGithub size={16} />
-        </a>
-      )}
+
+      <div class="flex items-center gap-2">
+        {liveUrl && (
+          <a
+            href={liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-800/70 hover:bg-slate-700 border border-slate-700 transition-colors"
+            aria-label={`Live Demo of ${title}`}
+          >
+            <ExternalLink size={12} />
+            <span>Demo</span>
+          </a>
+        )}
+        {githubUrl && (
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-1.5 rounded-lg text-slate-400 hover:text-white bg-slate-800/70 hover:bg-slate-700 border border-slate-700 transition-colors"
+            aria-label={`GitHub source code of ${title}`}
+          >
+            <IconGithub size={15} />
+          </a>
+        )}
+      </div>
     </div>
   </div>
 </article>

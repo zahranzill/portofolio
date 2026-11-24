@@ -8,135 +8,152 @@ import { experiences } from '../data/experience';
 import Download from '@lucide/astro/icons/download';
 import MapPin from '@lucide/astro/icons/map-pin';
 import Mail from '@lucide/astro/icons/mail';
+import GraduationCap from '@lucide/astro/icons/graduation-cap';
 
-// Get education entries for the about page
 const education = experiences.filter((e) => e.type === 'education');
 ---
 
 <BaseLayout
   title="About"
-  description={`Learn more about ${profile.name} — ${profile.title}. Background, education, and professional interests.`}
+  description={`Learn more about ${profile.name} — ${profile.title}. Background, education, and development journey.`}
 >
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-    <!-- Profile Section -->
-    <section class="reveal grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
-      <!-- Photo -->
-      <div class="flex justify-center md:justify-start">
-        <div class="relative group">
-          <!-- Gradient ring behind avatar -->
-          <div class="absolute -inset-1 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-2xl opacity-20 group-hover:opacity-40 blur-sm transition-opacity duration-300" aria-hidden="true"></div>
-          <div class="relative w-48 h-48 md:w-56 md:h-56 rounded-2xl overflow-hidden border-2 border-white shadow-lg bg-slate-100 flex items-center justify-center shrink-0">
-            <img
-              src={profile.avatarUrl}
-              alt={`Photo of ${profile.name}`}
-              class="w-full h-full object-cover"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-            />
-            <!-- Fallback initials avatar -->
-            <div class="hidden w-full h-full items-center justify-center text-5xl font-bold gradient-text">
-              {profile.name.split(' ').map((n: string) => n[0]).join('').slice(0, 2)}
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+    
+    <!-- Profile Hero Card -->
+    <section class="reveal glass-card rounded-3xl p-6 sm:p-10 border border-slate-800 mb-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        
+        <!-- Profile Image -->
+        <div class="md:col-span-4 flex justify-center">
+          <div class="relative group">
+            <div class="absolute -inset-2 bg-gradient-to-tr from-indigo-500/30 via-purple-500/30 to-cyan-500/30 rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition-opacity"></div>
+            <div class="relative w-48 h-48 sm:w-56 sm:h-56 rounded-2xl overflow-hidden border-2 border-slate-700/80 bg-slate-900 shadow-2xl flex items-center justify-center">
+              <img
+                src={profile.avatarUrl}
+                alt={`Photo of ${profile.name}`}
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden w-full h-full items-center justify-center text-5xl font-bold font-mono gradient-text-indigo">
+                {profile.name.split(' ').map((n: string) => n[0]).join('').slice(0, 2)}
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Bio -->
-      <div class="md:col-span-2">
-        <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-          {profile.name}
-        </h1>
-        <p class="mt-2 text-lg font-medium gradient-text">{profile.title}</p>
-        <div class="mt-2 flex items-center gap-1.5 text-sm text-slate-500">
-          <MapPin size={14} class="text-slate-400" />
-          {profile.location}
+        <!-- Bio & Identity -->
+        <div class="md:col-span-8">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-mono mb-3">
+            <GraduationCap size={14} />
+            <span>S.Kom. Computer Science</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            {profile.name}
+          </h1>
+
+          <p class="mt-1 text-base sm:text-lg font-mono text-cyan-400">
+            {profile.title}
+          </p>
+
+          <div class="mt-2 flex items-center gap-1.5 text-xs text-slate-400">
+            <MapPin size={14} class="text-indigo-400" />
+            <span>{profile.location}</span>
+          </div>
+
+          <p class="mt-5 text-sm sm:text-base text-slate-300 leading-relaxed">
+            {profile.bio}
+          </p>
+
+          <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+            I am driven by the belief that great software is born at the intersection of technical precision and thoughtful user experience. As a Computer Science graduate (S.Kom.), I combine robust architectural thinking with modern web technologies to create performant, accessible digital products.
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <Button href={`mailto:${profile.email}`} size="md" variant="gradient">
+              <Mail size={15} />
+              <span>Get in Touch</span>
+            </Button>
+            <Button href={profile.cvUrl} size="md" variant="outline" download>
+              <Download size={15} />
+              <span>Download CV</span>
+            </Button>
+          </div>
         </div>
 
-        <p class="mt-6 text-slate-600 leading-relaxed">{profile.bio}</p>
-
-        <p class="mt-4 text-slate-600 leading-relaxed">
-          <!-- Add more personal introduction here. Replace with your own story. -->
-          I am passionate about building digital products that are both functional and
-          visually clean. My journey in web development started with curiosity and has
-          grown into a deep commitment to crafting experiences that make a real difference.
-        </p>
-
-        <div class="mt-8 flex flex-wrap gap-3">
-          <Button href={`mailto:${profile.email}`} size="md" variant="gradient">
-            <Mail size={16} />
-            Get in Touch
-          </Button>
-          <Button href={profile.cvUrl} size="md" variant="outline" download>
-            <Download size={16} />
-            Download CV
-          </Button>
-        </div>
       </div>
     </section>
 
-    <!-- Divider -->
-    <div class="h-px bg-gradient-to-r from-transparent via-indigo-200 to-transparent mb-16" aria-hidden="true"></div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-      <!-- Education -->
-      <section class="reveal">
-        <SectionHeading title="Education" />
+    <!-- Education & Interests Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      
+      <!-- Education Section -->
+      <section class="reveal stagger-1">
+        <SectionHeading title="Education" subtitle="Academic background and qualifications." />
         {education.length > 0 ? (
-          <div class="space-y-5">
+          <div class="space-y-4">
             {education.map((edu) => (
-              <div class="gradient-border-card bg-white rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-300">
-                <h3 class="font-bold text-slate-900">{edu.title}</h3>
-                <p class="text-sm text-slate-600 mt-0.5">{edu.organization}</p>
+              <div class="glass-card rounded-2xl p-6 border border-slate-800">
+                <div class="flex items-center gap-2 text-indigo-400 text-xs font-mono mb-1">
+                  <GraduationCap size={15} />
+                  <span>Formal Education</span>
+                </div>
+                <h3 class="font-bold text-lg text-white">{edu.title}</h3>
+                <p class="text-sm text-slate-300 mt-1">{edu.organization}</p>
                 {edu.location && (
                   <p class="text-xs text-slate-400 mt-0.5">{edu.location}</p>
                 )}
-                <p class="text-xs text-slate-400 mt-1">
+                <p class="text-xs font-mono text-indigo-400/80 mt-2">
                   {edu.startDate} — {edu.current ? 'Present' : edu.endDate ?? 'Present'}
                 </p>
-                <p class="text-sm text-slate-600 mt-3 leading-relaxed">{edu.description}</p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-3 leading-relaxed">{edu.description}</p>
               </div>
             ))}
           </div>
         ) : (
-          <p class="text-slate-400 text-sm">Education details coming soon.</p>
+          <p class="text-slate-500 text-sm">Education details coming soon.</p>
         )}
       </section>
 
-      <!-- Professional Interests -->
-      <section class="reveal">
-        <SectionHeading title="Professional Interests" />
+      <!-- Professional Interests Section -->
+      <section class="reveal stagger-2">
+        <SectionHeading title="Core Passions" subtitle="Areas of focus and technological interests." />
         <div class="space-y-4">
           {[
             {
-              title: 'Web Development',
-              desc: 'Building modern, performant, and accessible web applications using the latest technologies.',
-              color: 'from-indigo-500 to-blue-500',
+              title: 'Full-Stack Web Architecture',
+              desc: 'Designing scalable frontends and reliable APIs with clean separation of concerns and robust typing.',
+              icon: '⚡',
             },
             {
-              title: 'UI/UX Design',
-              desc: 'Creating intuitive user interfaces that balance aesthetics with usability.',
-              color: 'from-purple-500 to-pink-500',
+              title: 'Performance & Web Vitals',
+              desc: 'Obsessing over 60fps animations, zero layout shifts, tiny bundle sizes, and optimal Lighthouse scores.',
+              icon: '🚀',
             },
             {
-              title: 'Open Source',
-              desc: 'Contributing to open source projects and sharing knowledge with the developer community.',
-              color: 'from-emerald-500 to-teal-500',
+              title: 'User Interface & Accessibility',
+              desc: 'Creating interfaces that are intuitive, WCAG accessible, responsive, and visually delightful.',
+              icon: '🎨',
             },
             {
-              title: 'Continuous Learning',
-              desc: 'Staying up-to-date with industry trends, new frameworks, and best practices.',
-              color: 'from-amber-500 to-orange-500',
+              title: 'Modern Developer Tooling',
+              desc: 'Leveraging Astro, Vite, TypeScript, and modern workflows to deliver quality software faster.',
+              icon: '🛠️',
             },
           ].map((interest) => (
-            <div class="flex gap-3 group">
-              <span class:list={['mt-1 w-2 h-8 rounded-full bg-gradient-to-b shrink-0 group-hover:h-full transition-all duration-300', interest.color]} aria-hidden="true" />
+            <div class="glass-card rounded-2xl p-5 border border-slate-800 flex items-start gap-4">
+              <span class="text-2xl p-2 rounded-xl bg-slate-900 border border-slate-800 shrink-0">
+                {interest.icon}
+              </span>
               <div>
-                <h4 class="text-sm font-semibold text-slate-900">{interest.title}</h4>
-                <p class="text-sm text-slate-500 leading-relaxed">{interest.desc}</p>
+                <h4 class="text-sm font-bold text-white">{interest.title}</h4>
+                <p class="text-xs text-slate-400 mt-1 leading-relaxed">{interest.desc}</p>
               </div>
             </div>
           ))}
         </div>
       </section>
+
     </div>
   </div>
 </BaseLayout>

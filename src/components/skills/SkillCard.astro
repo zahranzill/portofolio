@@ -1,5 +1,5 @@
 ---
-// SkillCard.astro — Single skill category card with gradient accents
+// SkillCard.astro — Single skill category card with glowing progress bars
 import type { SkillCategory } from '../../types/index';
 
 interface Props {
@@ -8,51 +8,84 @@ interface Props {
 
 const { category } = Astro.props;
 
-const levelColor: Record<string, string> = {
-  Expert: 'from-indigo-500 to-purple-500',
-  Advanced: 'from-indigo-400 to-purple-400',
-  Intermediate: 'from-slate-400 to-slate-500',
-  Beginner: 'from-slate-300 to-slate-400',
+interface LevelDetail {
+  percent: number;
+  color: string;
+  badgeClass: string;
+}
+
+const levelConfig: Record<string, LevelDetail> = {
+  Expert: {
+    percent: 95,
+    color: 'from-indigo-500 to-cyan-400',
+    badgeClass: 'text-cyan-300 bg-cyan-950/60 border-cyan-800/60',
+  },
+  Advanced: {
+    percent: 85,
+    color: 'from-indigo-500 to-purple-500',
+    badgeClass: 'text-indigo-300 bg-indigo-950/60 border-indigo-800/60',
+  },
+  Intermediate: {
+    percent: 70,
+    color: 'from-purple-500 to-pink-500',
+    badgeClass: 'text-purple-300 bg-purple-950/60 border-purple-800/60',
+  },
+  Beginner: {
+    percent: 50,
+    color: 'from-slate-500 to-slate-400',
+    badgeClass: 'text-slate-400 bg-slate-800 border-slate-700',
+  },
 };
 
-const levelWidth: Record<string, string> = {
-  Expert: 'w-full',
-  Advanced: 'w-4/5',
-  Intermediate: 'w-3/5',
-  Beginner: 'w-2/5',
+const defaultLevel: LevelDetail = {
+  percent: 70,
+  color: 'from-indigo-500 to-purple-500',
+  badgeClass: 'text-indigo-300 bg-indigo-950/60 border-indigo-800/60',
 };
 ---
 
-<div class="gradient-border-card bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300">
+<div class="glass-card rounded-2xl p-6 border border-slate-800/90 relative overflow-hidden group">
+  <!-- Top glow line on hover -->
+  <div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-indigo-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" aria-hidden="true"></div>
+
   <!-- Category Header -->
   <div class="flex items-center gap-3 mb-4">
-    <div class="w-2 h-8 rounded-full bg-gradient-to-b from-indigo-500 to-purple-500 shrink-0" aria-hidden="true"></div>
+    <div class="w-8 h-8 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 font-mono font-bold text-xs">
+      &lt;/&gt;
+    </div>
     <div>
-      <h3 class="text-base font-bold text-slate-900">{category.category}</h3>
-      <p class="text-xs text-slate-500 leading-relaxed">{category.description}</p>
+      <h3 class="text-base font-bold text-white group-hover:text-indigo-300 transition-colors">
+        {category.category}
+      </h3>
+      <p class="text-xs text-slate-400 leading-relaxed mt-0.5">{category.description}</p>
     </div>
   </div>
 
   <!-- Skills List -->
-  <ul class="space-y-3" role="list">
-    {category.skills.map((skill) => (
-      <li>
-        <div class="flex items-center justify-between mb-1.5">
-          <span class="text-sm font-medium text-slate-700">{skill.name}</span>
-          <span class="text-xs text-slate-400 font-medium">{skill.level}</span>
-        </div>
-        <!-- Progress bar -->
-        <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden" role="presentation">
-          <div
-            class:list={[
-              'h-full rounded-full bg-gradient-to-r transition-all duration-500',
-              levelColor[skill.level] ?? 'from-slate-300 to-slate-400',
-              levelWidth[skill.level] ?? 'w-1/5',
-            ]}
-            aria-hidden="true"
-          />
-        </div>
-      </li>
-    ))}
+  <ul class="space-y-3.5 mt-5" role="list">
+    {category.skills.map((skill) => {
+      const cfg: LevelDetail = levelConfig[skill.level] || defaultLevel;
+      return (
+        <li>
+          <div class="flex items-center justify-between mb-1.5 text-xs">
+            <span class="font-medium text-slate-200">{skill.name}</span>
+            <span class:list={['px-2 py-0.5 rounded font-mono text-[10px] border', cfg.badgeClass]}>
+              {skill.level}
+            </span>
+          </div>
+          <!-- Progress Track -->
+          <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden" role="presentation">
+            <div
+              class:list={[
+                'h-full rounded-full bg-gradient-to-r transition-all duration-700',
+                cfg.color,
+              ]}
+              style={`width: ${cfg.percent}%`}
+              aria-hidden="true"
+            />
+          </div>
+        </li>
+      );
+    })}
   </ul>
 </div>

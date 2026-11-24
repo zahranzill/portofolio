@@ -10,13 +10,13 @@ import Award from '@lucide/astro/icons/award';
 
 <BaseLayout
   title="Certificates"
-  description={`Professional certifications and credentials earned by ${profile.name}.`}
+  description={`Professional certifications, licenses, and verified credentials achieved by ${profile.name}.`}
 >
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
     <div class="reveal">
       <SectionHeading
-        title="Certificates & Credentials"
-        subtitle="Professional certifications and training I've completed."
+        title="Certifications & Credentials"
+        subtitle="Verified professional certifications, technical bootcamps, and specialized credentials."
       />
     </div>
 
@@ -29,14 +29,14 @@ import Award from '@lucide/astro/icons/award';
         ))}
       </div>
     ) : (
-      <div class="reveal py-24 text-center bg-white rounded-2xl border border-slate-200">
-        <div class="w-16 h-16 rounded-2xl bg-indigo-50 flex items-center justify-center mx-auto mb-4">
-          <Award size={28} class="text-indigo-400" />
+      <div class="reveal py-24 text-center glass-card rounded-2xl border border-slate-800">
+        <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mx-auto mb-4 text-indigo-400">
+          <Award size={28} />
         </div>
-        <p class="text-slate-500 text-sm font-medium">
+        <p class="text-white text-base font-medium">
           Certificates will be listed here soon.
         </p>
-        <p class="text-slate-400 text-xs mt-1">Check back later for updates.</p>
+        <p class="text-slate-400 text-xs mt-1">Credentials will appear as verified training is completed.</p>
       </div>
     )}
   </div>

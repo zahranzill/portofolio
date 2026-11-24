@@ -1,8 +1,8 @@
 ---
-// TimelineItem.astro — Single entry in experience timeline with gradient accents
-import type { ExperienceItem } from '../../types/index';
-import MapPin from '@lucide/astro/icons/map-pin';
-import Building from '@lucide/astro/icons/building';
+// TimelineItem.astro — Modern timeline item with glowing line & dark glass card
+import type { ExperienceItem } from "../../types/index";
+import MapPin from "@lucide/astro/icons/map-pin";
+import Building from "@lucide/astro/icons/building";
 
 interface Props {
   item: ExperienceItem;
@@ -11,62 +11,71 @@ interface Props {
 
 const { item, isLast = false } = Astro.props;
 
-const typeConfig: Record<string, { label: string; colorClass: string }> = {
-  work: { label: 'Work', colorClass: 'bg-indigo-100 text-indigo-700' },
-  internship: { label: 'Internship', colorClass: 'bg-sky-100 text-sky-700' },
-  education: { label: 'Education', colorClass: 'bg-emerald-100 text-emerald-700' },
-  organization: { label: 'Organization', colorClass: 'bg-amber-100 text-amber-700' },
-  freelance: { label: 'Freelance', colorClass: 'bg-violet-100 text-violet-700' },
+const typeConfig: Record<string, { label: string; badgeClass: string }> = {
+  work: { label: 'Work', badgeClass: 'bg-indigo-950/60 text-indigo-300 border-indigo-800/60' },
+  internship: { label: 'Internship', badgeClass: 'bg-cyan-950/60 text-cyan-300 border-cyan-800/60' },
+  education: { label: 'Education', badgeClass: 'bg-emerald-950/60 text-emerald-300 border-emerald-800/60' },
+  organization: { label: 'Organization', badgeClass: 'bg-amber-950/60 text-amber-300 border-amber-800/60' },
+  freelance: { label: 'Freelance', badgeClass: 'bg-purple-950/60 text-purple-300 border-purple-800/60' },
 };
 
-function formatDateRange(start: string, end?: string, current?: boolean): string {
+function formatDateRange(
+  start: string,
+  end?: string,
+  current?: boolean,
+): string {
   function fmt(str: string): string {
-    const [year, month] = str.split('-');
-    return new Date(Number(year), Number(month) - 1).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-    });
+    const [year, month] = str.split("-");
+    return new Date(Number(year), Number(month) - 1).toLocaleDateString(
+      "en-US",
+      {
+        year: "numeric",
+        month: "short",
+      },
+    );
   }
-  return `${fmt(start)} — ${current ? 'Present' : end ? fmt(end) : 'Present'}`;
+  return `${fmt(start)} — ${current ? "Present" : end ? fmt(end) : "Present"}`;
 }
 
-const config = typeConfig[item.type] ?? { label: item.type, colorClass: 'bg-slate-100 text-slate-700' };
+const config = typeConfig[item.type] ?? { label: item.type, badgeClass: 'bg-slate-800 text-slate-300 border-slate-700' };
 ---
 
-<div class:list={['relative pl-10', !isLast && 'pb-8']}>
-  <!-- Timeline line (gradient) -->
+<div class:list={["relative pl-10", !isLast && "pb-8"]}>
+  <!-- Glowing gradient line -->
   {!isLast && (
     <span
-      class="absolute left-[14px] top-7 w-px h-[calc(100%-16px)] bg-gradient-to-b from-indigo-300 to-slate-200"
+      class="absolute left-[13px] top-6 w-[2px] h-[calc(100%-12px)] bg-gradient-to-b from-indigo-500/50 via-slate-700/50 to-slate-800/30"
       aria-hidden="true"
     />
   )}
 
-  <!-- Timeline dot (animated ring) -->
+  <!-- Timeline node with pulsing dot -->
   <span
-    class="absolute left-0 top-1 w-7 h-7 rounded-full bg-white border-2 border-indigo-400 flex items-center justify-center shadow-sm"
+    class="absolute left-0 top-1 w-7 h-7 rounded-full bg-slate-900 border border-indigo-500/50 flex items-center justify-center shadow-lg shadow-indigo-500/20"
     aria-hidden="true"
   >
-    <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500" />
+    <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-indigo-400 to-cyan-400"></span>
   </span>
 
-  <!-- Content -->
-  <div class="gradient-border-card bg-white rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-300">
+  <!-- Content Card -->
+  <div class="glass-card rounded-2xl p-5 sm:p-6 border border-slate-800 hover:border-slate-700">
     <div class="flex flex-wrap items-start justify-between gap-2">
       <div>
-        <h3 class="text-base font-bold text-slate-900">{item.title}</h3>
-        <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span class="flex items-center gap-1 text-sm text-slate-600">
-            <Building size={13} class="text-slate-400 shrink-0" />
+        <h3 class="text-base sm:text-lg font-bold text-white">{item.title}</h3>
+        <div class="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span class="flex items-center gap-1.5 text-xs sm:text-sm text-slate-300">
+            <Building size={14} class="text-indigo-400 shrink-0" />
             {item.url ? (
-              <a href={item.url} target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 transition-colors">
+              <a href={item.url} target="_blank" rel="noopener noreferrer" class="hover:text-indigo-300 hover:underline transition-colors">
                 {item.organization}
               </a>
-            ) : item.organization}
+            ) : (
+              item.organization
+            )}
           </span>
           {item.location && (
-            <span class="flex items-center gap-1 text-sm text-slate-500">
-              <MapPin size={13} class="text-slate-400 shrink-0" />
+            <span class="flex items-center gap-1.5 text-xs sm:text-sm text-slate-400">
+              <MapPin size={14} class="text-slate-500 shrink-0" />
               {item.location}
             </span>
           )}
@@ -76,14 +85,15 @@ const config = typeConfig[item.type] ?? { label: item.type, colorClass: 'bg-slat
       <div class="flex items-center gap-2 shrink-0">
         <span
           class:list={[
-            'inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-medium',
-            config.colorClass,
+            'inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-mono border',
+            config.badgeClass,
           ]}
         >
           {config.label}
         </span>
         {item.current && (
-          <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-medium bg-green-50 text-green-700">
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-mono border bg-emerald-950/60 text-emerald-300 border-emerald-800/60">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
             Current
           </span>
         )}
@@ -91,20 +101,20 @@ const config = typeConfig[item.type] ?? { label: item.type, colorClass: 'bg-slat
     </div>
 
     <!-- Date range -->
-    <p class="mt-2 text-xs text-slate-400 font-medium">
+    <p class="mt-2 text-xs font-mono text-slate-400">
       {formatDateRange(item.startDate, item.endDate, item.current)}
     </p>
 
     <!-- Description -->
-    <p class="mt-3 text-sm text-slate-600 leading-relaxed">{item.description}</p>
+    <p class="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">{item.description}</p>
 
     <!-- Highlights -->
     {item.highlights && item.highlights.length > 0 && (
       <ul class="mt-3 space-y-1.5" role="list">
         {item.highlights.map((h) => (
-          <li class="flex items-start gap-2 text-sm text-slate-500">
-            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-gradient-to-br from-indigo-400 to-purple-400 shrink-0" aria-hidden="true" />
-            {h}
+          <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-400">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0" aria-hidden="true" />
+            <span>{h}</span>
           </li>
         ))}
       </ul>
