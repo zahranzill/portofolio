@@ -5,7 +5,7 @@ import Button from '../components/ui/Button.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
 import Badge from '../components/ui/Badge.astro';
 import ProjectCard from '../components/projects/ProjectCard.astro';
-import CodeTerminal from '../components/hero/CodeTerminal.astro';
+import HeroPhoto from '../components/hero/HeroPhoto.astro';
 import { profile } from '../data/profile';
 import { skillCategories } from '../data/skills';
 import { getCollection } from 'astro:content';
@@ -101,9 +101,9 @@ const topCategories = skillCategories.slice(0, 3);
         </div>
       </div>
 
-      <!-- Right Column: Interactive Code Terminal Mockup -->
+      <!-- Right Column: Professional Portrait Showcase -->
       <div class="lg:col-span-5 reveal stagger-3">
-        <CodeTerminal />
+        <HeroPhoto />
       </div>
 
     </div>

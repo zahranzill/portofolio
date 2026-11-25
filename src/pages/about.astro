@@ -1,16 +1,16 @@
 ---
 // about.astro — About Page (/about)
-import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionHeading from '../components/ui/SectionHeading.astro';
-import Button from '../components/ui/Button.astro';
-import { profile } from '../data/profile';
-import { experiences } from '../data/experience';
-import Download from '@lucide/astro/icons/download';
-import MapPin from '@lucide/astro/icons/map-pin';
-import Mail from '@lucide/astro/icons/mail';
-import GraduationCap from '@lucide/astro/icons/graduation-cap';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import Button from "../components/ui/Button.astro";
+import { profile } from "../data/profile";
+import { experiences } from "../data/experience";
+import Download from "@lucide/astro/icons/download";
+import MapPin from "@lucide/astro/icons/map-pin";
+import Mail from "@lucide/astro/icons/mail";
+import GraduationCap from "@lucide/astro/icons/graduation-cap";
 
-const education = experiences.filter((e) => e.type === 'education');
+const education = experiences.filter((e) => e.type === "education");
 ---
 
 <BaseLayout
@@ -18,11 +18,9 @@ const education = experiences.filter((e) => e.type === 'education');
   description={`Learn more about ${profile.name} — ${profile.title}. Background, education, and development journey.`}
 >
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
-    
     <!-- Profile Hero Card -->
     <section class="reveal glass-card rounded-3xl p-6 sm:p-10 border border-slate-800 mb-16">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-        
         <!-- Profile Image -->
         <div class="md:col-span-4 flex justify-center">
           <div class="relative group">
@@ -31,11 +29,15 @@ const education = experiences.filter((e) => e.type === 'education');
               <img
                 src={profile.avatarUrl}
                 alt={`Photo of ${profile.name}`}
-                class="w-full h-full object-cover"
+                class="w-full h-full object-cover object-top"
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
               />
               <div class="hidden w-full h-full items-center justify-center text-5xl font-bold font-mono gradient-text-indigo">
-                {profile.name.split(' ').map((n: string) => n[0]).join('').slice(0, 2)}
+                {profile.name
+                  .split(" ")
+                  .map((n: string) => n[0])
+                  .join("")
+                  .slice(0, 2)}
               </div>
             </div>
           </div>
@@ -66,11 +68,19 @@ const education = experiences.filter((e) => e.type === 'education');
           </p>
 
           <p class="mt-3 text-sm text-slate-400 leading-relaxed">
-            I am driven by the belief that great software is born at the intersection of technical precision and thoughtful user experience. As a Computer Science graduate (S.Kom.), I combine robust architectural thinking with modern web technologies to create performant, accessible digital products.
+            I am driven by the belief that great software is born at the
+            intersection of technical precision and thoughtful user experience.
+            As a Computer Science graduate (S.Kom.), I combine robust
+            architectural thinking with modern web technologies to create
+            performant, accessible digital products.
           </p>
 
           <div class="mt-6 flex flex-wrap gap-3">
-            <Button href={`mailto:${profile.email}`} size="md" variant="gradient">
+            <Button
+              href={`mailto:${profile.email}`}
+              size="md"
+              variant="gradient"
+            >
               <Mail size={15} />
               <span>Get in Touch</span>
             </Button>
@@ -80,16 +90,17 @@ const education = experiences.filter((e) => e.type === 'education');
             </Button>
           </div>
         </div>
-
       </div>
     </section>
 
     <!-- Education & Interests Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      
       <!-- Education Section -->
       <section class="reveal stagger-1">
-        <SectionHeading title="Education" subtitle="Academic background and qualifications." />
+        <SectionHeading
+          title="Education"
+          subtitle="Academic background and qualifications."
+        />
         {education.length > 0 ? (
           <div class="space-y-4">
             {education.map((edu) => (
@@ -104,9 +115,12 @@ const education = experiences.filter((e) => e.type === 'education');
                   <p class="text-xs text-slate-400 mt-0.5">{edu.location}</p>
                 )}
                 <p class="text-xs font-mono text-indigo-400/80 mt-2">
-                  {edu.startDate} — {edu.current ? 'Present' : edu.endDate ?? 'Present'}
+                  {edu.startDate} —{" "}
+                  {edu.current ? "Present" : (edu.endDate ?? "Present")}
                 </p>
-                <p class="text-xs sm:text-sm text-slate-400 mt-3 leading-relaxed">{edu.description}</p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-3 leading-relaxed">
+                  {edu.description}
+                </p>
               </div>
             ))}
           </div>
@@ -117,28 +131,31 @@ const education = experiences.filter((e) => e.type === 'education');
 
       <!-- Professional Interests Section -->
       <section class="reveal stagger-2">
-        <SectionHeading title="Core Passions" subtitle="Areas of focus and technological interests." />
+        <SectionHeading
+          title="Core Passions"
+          subtitle="Areas of focus and technological interests."
+        />
         <div class="space-y-4">
           {[
             {
-              title: 'Full-Stack Web Architecture',
-              desc: 'Designing scalable frontends and reliable APIs with clean separation of concerns and robust typing.',
-              icon: '⚡',
+              title: "Full-Stack Web Architecture",
+              desc: "Designing scalable frontends and reliable APIs with clean separation of concerns and robust typing.",
+              icon: "⚡",
             },
             {
-              title: 'Performance & Web Vitals',
-              desc: 'Obsessing over 60fps animations, zero layout shifts, tiny bundle sizes, and optimal Lighthouse scores.',
-              icon: '🚀',
+              title: "Performance & Web Vitals",
+              desc: "Obsessing over 60fps animations, zero layout shifts, tiny bundle sizes, and optimal Lighthouse scores.",
+              icon: "🚀",
             },
             {
-              title: 'User Interface & Accessibility',
-              desc: 'Creating interfaces that are intuitive, WCAG accessible, responsive, and visually delightful.',
-              icon: '🎨',
+              title: "User Interface & Accessibility",
+              desc: "Creating interfaces that are intuitive, WCAG accessible, responsive, and visually delightful.",
+              icon: "🎨",
             },
             {
-              title: 'Modern Developer Tooling',
-              desc: 'Leveraging Astro, Vite, TypeScript, and modern workflows to deliver quality software faster.',
-              icon: '🛠️',
+              title: "Modern Developer Tooling",
+              desc: "Leveraging Astro, Vite, TypeScript, and modern workflows to deliver quality software faster.",
+              icon: "🛠️",
             },
           ].map((interest) => (
             <div class="glass-card rounded-2xl p-5 border border-slate-800 flex items-start gap-4">
@@ -147,13 +164,14 @@ const education = experiences.filter((e) => e.type === 'education');
               </span>
               <div>
                 <h4 class="text-sm font-bold text-white">{interest.title}</h4>
-                <p class="text-xs text-slate-400 mt-1 leading-relaxed">{interest.desc}</p>
+                <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                  {interest.desc}
+                </p>
               </div>
             </div>
           ))}
         </div>
       </section>
-
     </div>
   </div>
 </BaseLayout>
