@@ -11,36 +11,30 @@ const { category } = Astro.props;
 interface LevelDetail {
   percent: number;
   color: string;
-  badgeClass: string;
 }
 
 const levelConfig: Record<string, LevelDetail> = {
   Expert: {
     percent: 95,
     color: 'from-indigo-500 to-cyan-400',
-    badgeClass: 'text-cyan-300 bg-cyan-950/60 border-cyan-800/60',
   },
   Advanced: {
     percent: 85,
     color: 'from-indigo-500 to-purple-500',
-    badgeClass: 'text-indigo-300 bg-indigo-950/60 border-indigo-800/60',
   },
   Intermediate: {
     percent: 70,
     color: 'from-purple-500 to-pink-500',
-    badgeClass: 'text-purple-300 bg-purple-950/60 border-purple-800/60',
   },
   Beginner: {
     percent: 50,
     color: 'from-slate-500 to-slate-400',
-    badgeClass: 'text-slate-400 bg-slate-800 border-slate-700',
   },
 };
 
 const defaultLevel: LevelDetail = {
   percent: 70,
   color: 'from-indigo-500 to-purple-500',
-  badgeClass: 'text-indigo-300 bg-indigo-950/60 border-indigo-800/60',
 };
 ---
 
@@ -67,11 +61,8 @@ const defaultLevel: LevelDetail = {
       const cfg: LevelDetail = levelConfig[skill.level] || defaultLevel;
       return (
         <li>
-          <div class="flex items-center justify-between mb-1.5 text-xs">
+          <div class="mb-1.5 text-xs">
             <span class="font-medium text-slate-200">{skill.name}</span>
-            <span class:list={['px-2 py-0.5 rounded font-mono text-[10px] border', cfg.badgeClass]}>
-              {skill.level}
-            </span>
           </div>
           <!-- Progress Track -->
           <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden" role="presentation">
