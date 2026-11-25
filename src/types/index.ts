@@ -13,6 +13,7 @@ export interface Profile {
   title: string;
   bio: string;
   email: string;
+  phone?: string;
   location: string;
   avatarUrl: string;
   cvUrl: string;

@@ -5,6 +5,8 @@ import SectionHeading from '../components/ui/SectionHeading.astro';
 import Button from '../components/ui/Button.astro';
 import { profile } from '../data/profile';
 import Mail from '@lucide/astro/icons/mail';
+import Phone from '@lucide/astro/icons/phone';
+import MessageCircle from '@lucide/astro/icons/message-circle';
 import IconGithub from '../components/icons/IconGithub.astro';
 import IconLinkedin from '../components/icons/IconLinkedin.astro';
 import Download from '@lucide/astro/icons/download';
@@ -53,6 +55,43 @@ import Send from '@lucide/astro/icons/send';
             </a>
           </div>
         </div>
+
+        <!-- Kartu Nomor Telepon / WhatsApp -->
+        {profile.phone && (
+          <div class="reveal stagger-1 glass-card rounded-2xl p-5 border border-slate-800 hover:border-emerald-500/40">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                  <Phone size={20} />
+                </div>
+                <div>
+                  <p class="text-[11px] font-mono font-semibold text-slate-400 uppercase tracking-wider">Telepon / WhatsApp</p>
+                  <a href={`tel:${profile.phone.replace(/[^0-9+]/g, '')}`} class="text-sm font-semibold text-white hover:text-emerald-300 transition-colors">
+                    {profile.phone}
+                  </a>
+                </div>
+              </div>
+              
+              <div class="flex items-center gap-2">
+                <a
+                  href={`https://wa.me/62${profile.phone.replace(/^0/, '').replace(/[^0-9]/g, '')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-md shadow-emerald-600/20 transition-all flex items-center gap-1.5"
+                >
+                  <MessageCircle size={13} />
+                  <span>Chat</span>
+                </a>
+                <a
+                  href={`tel:${profile.phone.replace(/[^0-9+]/g, '')}`}
+                  class="hidden sm:inline-flex px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-all"
+                >
+                  Panggil
+                </a>
+              </div>
+            </div>
+          </div>
+        )}
 
         <!-- Kartu Profil GitHub -->
         <a
@@ -140,15 +179,28 @@ import Send from '@lucide/astro/icons/send';
             <span>Kirim Pesan Cepat</span>
           </h3>
           <p class="text-xs text-slate-400 leading-relaxed mb-4">
-            Ingin mengirim pesan langsung? Klik tombol di bawah untuk membuka aplikasi email Anda dengan subjek yang telah disiapkan.
+            Ingin berdiskusi atau menawarkan kerja sama? Hubungi saya langsung melalui email atau chat WhatsApp resmi.
           </p>
-          <a
-            href={`mailto:${profile.email}?subject=Diskusi%20Proyek%20-%20Muhamad%20Zahran%20Zillulah`}
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition-colors"
-          >
-            <Mail size={14} />
-            <span>Buka Aplikasi Email</span>
-          </a>
+          <div class="flex flex-wrap gap-2.5">
+            <a
+              href={`mailto:${profile.email}?subject=Diskusi%20Proyek%20-%20Muhamad%20Zahran%20Zillulah`}
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition-colors"
+            >
+              <Mail size={14} />
+              <span>Buka Aplikasi Email</span>
+            </a>
+            {profile.phone && (
+              <a
+                href={`https://wa.me/62${profile.phone.replace(/^0/, '').replace(/[^0-9]/g, '')}?text=Halo%20Zahran,%20saya%20tertarik%20untuk%20berdiskusi%20tentang%20proyek.`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs font-semibold shadow-md shadow-emerald-600/20 transition-all"
+              >
+                <MessageCircle size={14} />
+                <span>Chat via WhatsApp</span>
+              </a>
+            )}
+          </div>
         </div>
 
       </div>
