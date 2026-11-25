@@ -13,14 +13,14 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    category: 'Aplikasi Mobile & Pemrograman',
-    description: 'Pembuatan aplikasi mobile multiplatform dan penerapan logika pemrograman terstruktur.',
+    category: 'Dasar Pemrograman & Problem Solving',
+    description: 'Penerapan konsep pemrograman terstruktur, logika komputasi, dan pemecahan masalah perangkat lunak.',
     skills: [
-      { name: 'Flutter', level: 'Intermediate' },
-      { name: 'Dart', level: 'Intermediate' },
-      { name: 'Pengembangan Aplikasi Mobile', level: 'Intermediate' },
       { name: 'Dasar-Dasar Pemrograman', level: 'Advanced' },
       { name: 'Pemecahan Masalah & Debugging', level: 'Advanced' },
+      { name: 'Perbaikan & Pemeliharaan Aplikasi', level: 'Advanced' },
+      { name: 'Pemrograman Berorientasi Objek (OOP)', level: 'Advanced' },
+      { name: 'Arsitektur MVC (Model-View-Controller)', level: 'Advanced' },
     ],
   },
   {

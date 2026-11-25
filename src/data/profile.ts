@@ -3,7 +3,7 @@ import type { Profile } from '../types/index';
 export const profile: Profile = {
   name: 'Muhamad Zahran Zillulah, S.Kom.',
   title: 'IT / Software Engineer',
-  bio: 'Lulusan S1 Teknik Informatika Institut Teknologi Garut (IPK 3.63) dengan kompetensi dalam pengembangan aplikasi web (Laravel, PHP), mobile (Flutter, Dart), pengelolaan database (MySQL), sistem IoT (ESP8266, Node-RED), serta pengujian perangkat lunak (Black Box Testing & SUS).',
+  bio: 'Lulusan S1 Teknik Informatika yang memiliki minat di bidang teknologi informasi. Memiliki pengetahuan dasar mengenai pemrograman, database, jaringan komputer, dan penggunaan perangkat lunak. Saya merupakan pribadi yang bertanggung jawab, mudah beradaptasi, dan memiliki kemauan untuk terus belajar. Siap mengembangkan kemampuan dan berkontribusi di lingkungan kerja profesional.',
   email: 'zahranzill@gmail.com',
   phone: '0822-1573-0132',
   location: 'Garut, Jawa Barat, Indonesia',
