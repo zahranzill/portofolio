@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bgWaruga" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1329"/>
+      <stop offset="50%" stop-color="#0d1b38"/>
+      <stop offset="100%" stop-color="#062b3a"/>
+    </linearGradient>
+    <linearGradient id="glowWaruga" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bgWaruga)"/>
+  <!-- Decorative grid lines -->
+  <g stroke="#1e293b" stroke-width="1" opacity="0.4">
+    <line x1="100" y1="0" x2="100" y2="450"/>
+    <line x1="200" y1="0" x2="200" y2="450"/>
+    <line x1="300" y1="0" x2="300" y2="450"/>
+    <line x1="400" y1="0" x2="400" y2="450"/>
+    <line x1="500" y1="0" x2="500" y2="450"/>
+    <line x1="600" y1="0" x2="600" y2="450"/>
+    <line x1="700" y1="0" x2="700" y2="450"/>
+    <line x1="0" y1="90" x2="800" y2="90"/>
+    <line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="270" x2="800" y2="270"/>
+    <line x1="0" y1="360" x2="800" y2="360"/>
+  </g>
+  <!-- Glow orbs -->
+  <circle cx="680" cy="90" r="140" fill="#06b6d4" opacity="0.12" filter="blur(40px)"/>
+  <circle cx="120" cy="360" r="140" fill="#3b82f6" opacity="0.12" filter="blur(40px)"/>
+  <!-- Card Mockup Preview -->
+  <rect x="140" y="75" width="520" height="300" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <!-- Header bar -->
+  <rect x="140" y="75" width="520" height="44" rx="16" fill="#1e293b"/>
+  <rect x="140" y="100" width="520" height="19" fill="#1e293b"/>
+  <circle cx="168" cy="97" r="5" fill="#ef4444"/>
+  <circle cx="186" cy="97" r="5" fill="#f59e0b"/>
+  <circle cx="204" cy="97" r="5" fill="#10b981"/>
+  <rect x="235" y="87" width="220" height="20" rx="5" fill="#0f172a" opacity="0.8"/>
+  <text x="345" y="101" fill="#64748b" font-family="monospace" font-size="11" text-anchor="middle">waruga.garutkab.go.id</text>
+  <!-- Content inside mockup -->
+  <text x="400" y="175" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="28" text-anchor="middle" letter-spacing="1">WARUGA</text>
+  <text x="400" y="205" fill="#38bdf8" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="14" text-anchor="middle">Aplikasi Pengelolaan Media &amp; Kemitraan Pers</text>
+  <text x="400" y="235" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="12" text-anchor="middle">Diskominfo Garut • Divisi IKP • Laravel &amp; MySQL</text>
+  <!-- Tech badges -->
+  <rect x="230" y="275" width="80" height="26" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="270" y="292" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Laravel</text>
+  <rect x="320" y="275" width="75" height="26" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="357" y="292" fill="#a78bfa" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">MySQL</text>
+  <rect x="405" y="275" width="85" height="26" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="447" y="292" fill="#34d399" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Black Box</text>
+  <rect x="500" y="275" width="70" height="26" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="535" y="292" fill="#f472b6" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle">Media</text>
+</svg>

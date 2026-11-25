@@ -25,13 +25,7 @@ export interface Profile {
 
 export type SkillLevel = 'Beginner' | 'Intermediate' | 'Advanced' | 'Expert';
 
-export type SkillCategoryName =
-  | 'Frontend Development'
-  | 'Backend Development'
-  | 'Database'
-  | 'Programming Languages'
-  | 'Development Tools'
-  | 'Design Tools';
+export type SkillCategoryName = string;
 
 export interface Skill {
   name: string;

@@ -66,7 +66,7 @@ const education = experiences.filter((e) => e.type === "education");
           </p>
 
           <p class="mt-3 text-sm text-slate-400 leading-relaxed">
-            Saya meyakini bahwa perangkat lunak yang hebat lahir dari perpaduan antara ketelitian teknis dan pengalaman pengguna yang matang. Sebagai lulusan Ilmu Komputer (S.Kom.), saya memadukan pemikiran arsitektural yang terstruktur dengan teknologi web modern untuk menghasilkan produk digital yang cepat, tangguh, dan mudah diakses.
+            Saya meyakini bahwa perangkat lunak yang hebat lahir dari perpaduan antara logika teknis yang teruji, arsitektur basis data yang kokoh, dan pengalaman pengguna yang intuitif. Memiliki rekam jejak dalam pengembangan web di instansi pemerintahan (Diskominfo Garut), perancangan sistem pembinaan olahraga atlet, hingga prototipe otomasi IoT real-time.
           </p>
 
           <div class="mt-6 flex flex-wrap gap-3">
@@ -107,6 +107,15 @@ const education = experiences.filter((e) => e.type === "education");
                   {edu.startDate} — {edu.current ? 'Sekarang' : edu.endDate ?? 'Sekarang'}
                 </p>
                 <p class="text-xs sm:text-sm text-slate-400 mt-3 leading-relaxed">{edu.description}</p>
+                {edu.highlights && edu.highlights.length > 0 && (
+                  <div class="mt-4 pt-4 border-t border-slate-800/80 flex flex-wrap gap-2">
+                    {edu.highlights.map((h) => (
+                      <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-mono">
+                        {h}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -121,24 +130,24 @@ const education = experiences.filter((e) => e.type === "education");
         <div class="space-y-4">
           {[
             {
-              title: 'Arsitektur Web Full-Stack',
-              desc: 'Merancang antarmuka frontend yang skalabel dan RESTful API yang andal dengan pemisahan tanggung jawab yang jelas serta type safety.',
+              title: 'Pengembangan Aplikasi Web & Mobile',
+              desc: 'Membangun aplikasi web modular menggunakan framework Laravel dan PHP, serta pengembangan mobile multiplatform dengan Flutter dan Dart.',
               icon: '⚡',
             },
             {
-              title: 'Performa & Web Vitals',
-              desc: 'Berfokus pada animasi 60fps, waktu respon instan, ukuran bundle yang efisien, dan skor performa Lighthouse optimal.',
-              icon: '🚀',
+              title: 'Pengelolaan Basis Data & Sistem Informasi',
+              desc: 'Merancang arsitektur relasional MySQL, relasi antarentitas, manajemen data media, serta digitalisasi pengarsipan dokumen.',
+              icon: '🗄️',
             },
             {
-              title: 'Antarmuka Pengguna & Aksesibilitas',
-              desc: 'Menciptakan antarmuka yang intuitif, memenuhi standar WCAG, responsif di seluruh perangkat, dan nyaman digunakan.',
-              icon: '🎨',
+              title: 'Internet of Things (IoT) & Smart Devices',
+              desc: 'Integrasi mikrokontroler ESP8266, sensor gas MQ-2, modul peringatan dini, dan dashboard pemantauan real-time via Node-RED.',
+              icon: '📡',
             },
             {
-              title: 'Modern Developer Tooling',
-              desc: 'Memanfaatkan Astro, Vite, TypeScript, dan alur kerja modern untuk menghasilkan perangkat lunak berkualitas secara lebih cepat.',
-              icon: '🛠️',
+              title: 'Pengujian Mutu & Evaluasi Software',
+              desc: 'Memvalidasi fungsionalitas melalui Black Box Testing menyeluruh serta mengukur tingkat kepuasan antarmuka menggunakan System Usability Scale (SUS).',
+              icon: '🛡️',
             },
           ].map((interest) => (
             <div class="glass-card rounded-2xl p-5 border border-slate-800 flex items-start gap-4">
