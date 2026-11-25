@@ -2,7 +2,7 @@ import type { Profile } from '../types/index';
 
 export const profile: Profile = {
   name: 'Muhamad Zahran Zillulah, S.Kom.',
-  title: 'IT / Web & Mobile Developer',
+  title: 'IT / Software Engineer',
   bio: 'Lulusan S1 Teknik Informatika Institut Teknologi Garut (IPK 3.63) dengan kompetensi dalam pengembangan aplikasi web (Laravel, PHP), mobile (Flutter, Dart), pengelolaan database (MySQL), sistem IoT (ESP8266, Node-RED), serta pengujian perangkat lunak (Black Box Testing & SUS).',
   email: 'zahranzill@gmail.com',
   phone: '0822-1573-0132',

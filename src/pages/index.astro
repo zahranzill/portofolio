@@ -1,26 +1,26 @@
 ---
 // index.astro — Halaman Beranda (/)
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Button from '../components/ui/Button.astro';
-import SectionHeading from '../components/ui/SectionHeading.astro';
-import Badge from '../components/ui/Badge.astro';
-import ProjectCard from '../components/projects/ProjectCard.astro';
-import HeroPhoto from '../components/hero/HeroPhoto.astro';
-import { profile } from '../data/profile';
-import { skillCategories } from '../data/skills';
-import { getCollection } from 'astro:content';
-import ArrowRight from '@lucide/astro/icons/arrow-right';
-import Download from '@lucide/astro/icons/download';
-import Mail from '@lucide/astro/icons/mail';
-import Sparkles from '@lucide/astro/icons/sparkles';
-import Code from '@lucide/astro/icons/code';
-import Check from '@lucide/astro/icons/check';
-import Layers from '@lucide/astro/icons/layers';
-import Zap from '@lucide/astro/icons/zap';
-import ShieldCheck from '@lucide/astro/icons/shield-check';
-import GraduationCap from '@lucide/astro/icons/graduation-cap';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/ui/Button.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import Badge from "../components/ui/Badge.astro";
+import ProjectCard from "../components/projects/ProjectCard.astro";
+import HeroPhoto from "../components/hero/HeroPhoto.astro";
+import { profile } from "../data/profile";
+import { skillCategories } from "../data/skills";
+import { getCollection } from "astro:content";
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+import Download from "@lucide/astro/icons/download";
+import Mail from "@lucide/astro/icons/mail";
+import Sparkles from "@lucide/astro/icons/sparkles";
+import Code from "@lucide/astro/icons/code";
+import Check from "@lucide/astro/icons/check";
+import Layers from "@lucide/astro/icons/layers";
+import Zap from "@lucide/astro/icons/zap";
+import ShieldCheck from "@lucide/astro/icons/shield-check";
+import GraduationCap from "@lucide/astro/icons/graduation-cap";
 
-const allProjects = await getCollection('projects');
+const allProjects = await getCollection("projects");
 const featuredProjects = allProjects
   .filter((p) => p.data.featured)
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
@@ -35,18 +35,8 @@ const topCategories = skillCategories.slice(0, 3);
   <!-- ── 1. Hero Section (2-Column Balanced Layout) ────────────────────────── -->
   <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-20 pb-20">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-      
       <!-- Kolom Kiri: Intro, Typewriter & Tombol Aksi -->
       <div class="lg:col-span-7">
-        <!-- Status Pill -->
-        <div class="reveal inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-emerald-500/30 text-xs font-medium text-emerald-400 mb-6 backdrop-blur-md shadow-lg shadow-emerald-950/20">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-          </span>
-          <span>Tersedia untuk Freelance & Full-Time</span>
-        </div>
-
         <!-- Nama & Judul Utama -->
         <h1 class="reveal stagger-1 text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white">
           Halo, saya <span class="gradient-text-indigo">Zahran</span>
@@ -60,7 +50,10 @@ const topCategories = skillCategories.slice(0, 3);
         <!-- Subjudul Typewriter Dinamis -->
         <div class="reveal stagger-2 mt-4 flex items-center gap-2 text-lg sm:text-xl font-mono text-cyan-400">
           <Code size={20} class="text-cyan-400 shrink-0" />
-          <span id="typewriter-text" class="font-semibold border-r-2 border-cyan-400 pr-1 animate-pulse">
+          <span
+            id="typewriter-text"
+            class="font-semibold border-r-2 border-cyan-400 pr-1 animate-pulse"
+          >
             IT / Web Developer
           </span>
         </div>
@@ -104,7 +97,6 @@ const topCategories = skillCategories.slice(0, 3);
       <div class="lg:col-span-5 reveal stagger-3">
         <HeroPhoto />
       </div>
-
     </div>
   </section>
 
@@ -118,7 +110,6 @@ const topCategories = skillCategories.slice(0, 3);
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      
       <!-- Bento 1: Pendidikan & Keahlian Inti (Span 2) -->
       <div class="md:col-span-2 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between reveal stagger-1">
         <div>
@@ -130,13 +121,19 @@ const topCategories = skillCategories.slice(0, 3);
             Sarjana Komputer (S.Kom.) — Institut Teknologi Garut
           </h3>
           <p class="mt-3 text-sm text-slate-400 leading-relaxed">
-            Lulusan S1 Teknik Informatika di Institut Teknologi Garut dengan IPK 3.63. Memiliki kompetensi mendalam dalam pengembangan aplikasi web (Laravel, PHP), mobile (Flutter, Dart), manajemen basis data (MySQL), implementasi Internet of Things (ESP8266, Node-RED), serta pengujian mutu sistem (Black Box Testing & SUS).
+            Lulusan S1 Teknik Informatika di Institut Teknologi Garut dengan IPK
+            3.63. Memiliki kompetensi mendalam dalam pengembangan aplikasi web
+            (Laravel, PHP), mobile (Flutter, Dart), manajemen basis data
+            (MySQL), implementasi Internet of Things (ESP8266, Node-RED), serta
+            pengujian mutu sistem (Black Box Testing & SUS).
           </p>
         </div>
 
         <div class="mt-6 pt-6 border-t border-slate-800/80 flex flex-wrap gap-6 text-xs text-slate-300 font-mono">
           <div>
-            <span class="text-2xl font-bold text-indigo-400 block font-sans">{allProjects.length}</span>
+            <span class="text-2xl font-bold text-indigo-400 block font-sans">
+              {allProjects.length}
+            </span>
             <span>Total Proyek</span>
           </div>
           <div>
@@ -146,7 +143,9 @@ const topCategories = skillCategories.slice(0, 3);
             <span>Keahlian Dikuasai</span>
           </div>
           <div>
-            <span class="text-2xl font-bold text-emerald-400 block font-sans">3.63</span>
+            <span class="text-2xl font-bold text-emerald-400 block font-sans">
+              3.63
+            </span>
             <span>IPK Kumulatif (S.Kom.)</span>
           </div>
         </div>
@@ -159,14 +158,23 @@ const topCategories = skillCategories.slice(0, 3);
             <Layers size={16} />
             <span>Ekosistem Teknologi</span>
           </div>
-          <h3 class="text-lg font-bold text-white">
-            Core Tech Stack
-          </h3>
+          <h3 class="text-lg font-bold text-white">Core Tech Stack</h3>
           <p class="mt-2 text-xs text-slate-400 leading-relaxed">
-            Teknologi dan tools utama yang saya gunakan dalam pengembangan software.
+            Teknologi dan tools utama yang saya gunakan dalam pengembangan
+            software.
           </p>
           <div class="mt-4 flex flex-wrap gap-1.5">
-            {['Laravel', 'Flutter', 'PHP', 'Dart', 'MySQL', 'Node-RED', 'ESP8266', 'Git & GitLab', 'VS Code'].map((t) => (
+            {[
+              "Laravel",
+              "Flutter",
+              "PHP",
+              "Dart",
+              "MySQL",
+              "Node-RED",
+              "ESP8266",
+              "Git & GitLab",
+              "VS Code",
+            ].map((t) => (
               <Badge label={t} variant="accent" />
             ))}
           </div>
@@ -205,10 +213,15 @@ const topCategories = skillCategories.slice(0, 3);
       <!-- Bento 4: Hubungi Cepat (Span 2) -->
       <div class="md:col-span-2 glass-card rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 reveal stagger-4">
         <div>
-          <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">Kolaborasi Langsung</span>
-          <h3 class="text-xl font-bold text-white mt-1">Siap memulai proyek bersama?</h3>
+          <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">
+            Kolaborasi Langsung
+          </span>
+          <h3 class="text-xl font-bold text-white mt-1">
+            Siap memulai proyek bersama?
+          </h3>
           <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-md">
-            Hubungi saya melalui email atau jejaring profesional untuk mendiskusikan peluang kerja sama.
+            Hubungi saya melalui email atau jejaring profesional untuk
+            mendiskusikan peluang kerja sama.
           </p>
         </div>
         <div class="flex items-center gap-3 shrink-0">
@@ -221,7 +234,6 @@ const topCategories = skillCategories.slice(0, 3);
           </Button>
         </div>
       </div>
-
     </div>
   </section>
 
@@ -241,7 +253,7 @@ const topCategories = skillCategories.slice(0, 3);
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {featuredProjects.map((project, i) => (
-          <div class:list={['reveal', `stagger-${Math.min(i + 1, 6)}`]}>
+          <div class:list={["reveal", `stagger-${Math.min(i + 1, 6)}`]}>
             <ProjectCard project={project} />
           </div>
         ))}
@@ -267,9 +279,13 @@ const topCategories = skillCategories.slice(0, 3);
         cat.skills.map((skill) => (
           <Badge
             label={skill.name}
-            variant={skill.level === 'Expert' || skill.level === 'Advanced' ? 'accent' : 'default'}
+            variant={
+              skill.level === "Expert" || skill.level === "Advanced"
+                ? "accent"
+                : "default"
+            }
           />
-        ))
+        )),
       )}
     </div>
   </section>
@@ -277,8 +293,14 @@ const topCategories = skillCategories.slice(0, 3);
   <!-- ── 5. Call to Action ─────────────────────────────────────────────────── -->
   <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
     <div class="reveal relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-950 via-slate-900 to-purple-950 border border-indigo-500/30 p-10 sm:p-14 text-center shadow-2xl">
-      <div class="absolute -top-20 -left-20 w-60 h-60 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
-      <div class="absolute -bottom-20 -right-20 w-60 h-60 bg-purple-500/20 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+      <div
+        class="absolute -top-20 -left-20 w-60 h-60 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="absolute -bottom-20 -right-20 w-60 h-60 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"
+        aria-hidden="true"
+      ></div>
 
       <div class="relative z-10 max-w-2xl mx-auto">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-mono font-medium mb-4">
@@ -289,7 +311,9 @@ const topCategories = skillCategories.slice(0, 3);
           Mari Bangun Sesuatu yang Luar Biasa Bersama
         </h2>
         <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-          Baik Anda membutuhkan aplikasi web full-stack, optimasi performa frontend, maupun ingin berkolaborasi dalam proyek inovatif — saya siap berdiskusi.
+          Baik Anda membutuhkan aplikasi web full-stack, optimasi performa
+          frontend, maupun ingin berkolaborasi dalam proyek inovatif — saya siap
+          berdiskusi.
         </p>
 
         <div class="mt-8 flex flex-wrap justify-center gap-3">
@@ -316,21 +340,21 @@ const topCategories = skillCategories.slice(0, 3);
     }
 
     const phrases = [
-      'IT / Web & Mobile Developer',
-      'Laravel & PHP Specialist',
-      'Flutter Mobile Developer',
-      'IoT & Sensor Enthusiast',
-      'Sarjana Komputer (S.Kom.)',
+      "IT / Web & Mobile Developer",
+      "Laravel & PHP Specialist",
+      "Flutter Mobile Developer",
+      "IoT & Sensor Enthusiast",
+      "Sarjana Komputer (S.Kom.)",
     ];
 
     let phraseIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
-    const target = document.getElementById('typewriter-text');
+    const target = document.getElementById("typewriter-text");
     if (!target) return;
 
     function type() {
-      const el = document.getElementById('typewriter-text');
+      const el = document.getElementById("typewriter-text");
       if (!el) return;
       const currentPhrase = phrases[phraseIndex];
       if (!currentPhrase) return;
@@ -360,8 +384,8 @@ const topCategories = skillCategories.slice(0, 3);
     typewriterTimeout = window.setTimeout(type, 500);
   }
 
-  document.addEventListener('astro:page-load', setupTypewriter);
-  document.addEventListener('astro:before-swap', () => {
+  document.addEventListener("astro:page-load", setupTypewriter);
+  document.addEventListener("astro:before-swap", () => {
     if (typewriterTimeout) {
       clearTimeout(typewriterTimeout);
     }
