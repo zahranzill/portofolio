@@ -88,28 +88,32 @@
 </div>
 
 <script>
-  const copyBtn = document.getElementById('copy-code-btn');
-  const copyText = document.getElementById('copy-text');
+  function setupCodeCopy() {
+    const copyBtn = document.getElementById('copy-code-btn');
+    const copyText = document.getElementById('copy-text');
 
-  const snippet = `export const zahran = {
+    const snippet = `export const zahran = {
   name: 'Muhamad Zahran Zillulah, S.Kom.',
   role: 'IT / Web Developer',
   focus: ['High-Performance Web', 'Clean Architecture', 'Modern UI/UX'],
   hireable: true
 };`;
 
-  copyBtn?.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(snippet);
-      if (copyText) copyText.textContent = 'Copied!';
-      copyBtn.classList.add('text-emerald-400', 'border-emerald-500/50');
-      
-      setTimeout(() => {
-        if (copyText) copyText.textContent = 'Copy';
-        copyBtn.classList.remove('text-emerald-400', 'border-emerald-500/50');
-      }, 2000);
-    } catch (e) {
-      console.error('Copy failed', e);
-    }
-  });
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(snippet);
+        if (copyText) copyText.textContent = 'Copied!';
+        copyBtn.classList.add('text-emerald-400', 'border-emerald-500/50');
+        
+        setTimeout(() => {
+          if (copyText) copyText.textContent = 'Copy';
+          copyBtn.classList.remove('text-emerald-400', 'border-emerald-500/50');
+        }, 2000);
+      } catch (e) {
+        console.error('Copy failed', e);
+      }
+    });
+  }
+
+  document.addEventListener('astro:page-load', setupCodeCopy);
 </script>

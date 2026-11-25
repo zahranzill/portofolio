@@ -27,15 +27,19 @@ const categories = ["All", ...new Set(projects.map((p) => p.data.category))];
     </div>
 
     <!-- Category Filter Buttons -->
-    <div class="reveal mb-10 flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+    <div
+      class="reveal mb-10 flex flex-wrap gap-2"
+      role="group"
+      aria-label="Filter projects by category"
+    >
       {categories.map((cat) => (
         <button
           type="button"
           class:list={[
-            'filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium border transition-all duration-200 cursor-pointer',
-            cat === 'All'
-              ? 'bg-gradient-to-r from-indigo-600 to-cyan-500 text-white border-transparent shadow-lg shadow-indigo-600/20'
-              : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-white',
+            "filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium border transition-all duration-200 cursor-pointer",
+            cat === "All"
+              ? "bg-gradient-to-r from-indigo-600 to-cyan-500 text-white border-transparent shadow-lg shadow-indigo-600/20"
+              : "bg-slate-900/80 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-white",
           ]}
           data-filter={cat}
           aria-pressed={cat === "All" ? "true" : "false"}
@@ -61,45 +65,54 @@ const categories = ["All", ...new Set(projects.map((p) => p.data.category))];
     </div>
 
     <!-- Empty state -->
-    <div id="no-projects" class="hidden py-24 text-center glass-card rounded-2xl border border-slate-800 mt-6">
-      <p class="text-slate-400 text-sm font-mono">No projects found in this category.</p>
+    <div
+      id="no-projects"
+      class="hidden py-24 text-center glass-card rounded-2xl border border-slate-800 mt-6"
+    >
+      <p class="text-slate-400 text-sm font-mono">
+        No projects found in this category.
+      </p>
     </div>
   </div>
 </BaseLayout>
 
 <script>
-  const filterBtns =
-    document.querySelectorAll<HTMLButtonElement>(".filter-btn");
-  const projectItems = document.querySelectorAll<HTMLElement>(".project-item");
-  const noProjects = document.getElementById("no-projects");
+  function setupProjectFilter() {
+    const filterBtns =
+      document.querySelectorAll<HTMLButtonElement>(".filter-btn");
+    const projectItems = document.querySelectorAll<HTMLElement>(".project-item");
+    const noProjects = document.getElementById("no-projects");
 
-  function applyFilter(selected: string) {
-    let visible = 0;
+    function applyFilter(selected: string) {
+      let visible = 0;
 
-    projectItems.forEach((item) => {
-      const cat = item.dataset["category"] ?? "";
-      const show = selected === "All" || cat === selected;
-      item.style.display = show ? "" : "none";
-      if (show) visible++;
-    });
+      projectItems.forEach((item) => {
+        const cat = item.dataset["category"] ?? "";
+        const show = selected === "All" || cat === selected;
+        item.style.display = show ? "" : "none";
+        if (show) visible++;
+      });
 
-    noProjects?.classList.toggle("hidden", visible > 0);
+      noProjects?.classList.toggle("hidden", visible > 0);
+
+      filterBtns.forEach((btn) => {
+        const isActive = btn.dataset["filter"] === selected;
+        if (isActive) {
+          btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium border transition-all duration-200 cursor-pointer bg-gradient-to-r from-indigo-600 to-cyan-500 text-white border-transparent shadow-lg shadow-indigo-600/20';
+          btn.setAttribute('aria-pressed', 'true');
+        } else {
+          btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium border transition-all duration-200 cursor-pointer bg-slate-900/80 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-white';
+          btn.setAttribute('aria-pressed', 'false');
+        }
+      });
+    }
 
     filterBtns.forEach((btn) => {
-      const isActive = btn.dataset["filter"] === selected;
-      if (isActive) {
-        btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium border transition-all duration-200 cursor-pointer bg-gradient-to-r from-indigo-600 to-cyan-500 text-white border-transparent shadow-lg shadow-indigo-600/20';
-        btn.setAttribute('aria-pressed', 'true');
-      } else {
-        btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium border transition-all duration-200 cursor-pointer bg-slate-900/80 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-white';
-        btn.setAttribute('aria-pressed', 'false');
-      }
+      btn.addEventListener("click", () => {
+        applyFilter(btn.dataset["filter"] ?? "All");
+      });
     });
   }
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      applyFilter(btn.dataset["filter"] ?? "All");
-    });
-  });
+  document.addEventListener('astro:page-load', setupProjectFilter);
 </script>

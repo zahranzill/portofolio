@@ -5,7 +5,11 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://your-portfolio.vercel.app', // Update with your actual domain
+  site: 'https://your-portfolio.vercel.app',
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'hover',
+  },
   integrations: [
     sitemap(),
   ],
@@ -13,7 +17,6 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   image: {
-    // Use Sharp for image optimization
     service: {
       entrypoint: 'astro/assets/services/sharp',
     },

@@ -308,47 +308,63 @@ const topCategories = skillCategories.slice(0, 3);
   </section>
 </BaseLayout>
 
-<!-- Typewriter animation script -->
+<!-- Typewriter animation script with Astro page-load support -->
 <script>
-  const phrases = [
-    'IT / Web Developer',
-    'Full-Stack Developer',
-    'Astro & TypeScript Enthusiast',
-    'Clean Architecture Advocate',
-  ];
+  let typewriterTimeout: number | undefined;
 
-  let phraseIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-  const target = document.getElementById('typewriter-text');
+  function setupTypewriter() {
+    if (typewriterTimeout) {
+      clearTimeout(typewriterTimeout);
+    }
 
-  function type() {
+    const phrases = [
+      'IT / Web Developer',
+      'Full-Stack Developer',
+      'Astro & TypeScript Enthusiast',
+      'Clean Architecture Advocate',
+    ];
+
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const target = document.getElementById('typewriter-text');
     if (!target) return;
-    const currentPhrase = phrases[phraseIndex];
-    if (!currentPhrase) return;
 
-    if (isDeleting) {
-      charIndex--;
-      target.textContent = currentPhrase.substring(0, charIndex);
-    } else {
-      charIndex++;
-      target.textContent = currentPhrase.substring(0, charIndex);
+    function type() {
+      const el = document.getElementById('typewriter-text');
+      if (!el) return;
+      const currentPhrase = phrases[phraseIndex];
+      if (!currentPhrase) return;
+
+      if (isDeleting) {
+        charIndex--;
+        el.textContent = currentPhrase.substring(0, charIndex);
+      } else {
+        charIndex++;
+        el.textContent = currentPhrase.substring(0, charIndex);
+      }
+
+      let speed = isDeleting ? 35 : 75;
+
+      if (!isDeleting && charIndex === currentPhrase.length) {
+        speed = 2200; // Pause at end of phrase
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        speed = 350; // Pause before new phrase
+      }
+
+      typewriterTimeout = window.setTimeout(type, speed);
     }
 
-    let speed = isDeleting ? 40 : 80;
-
-    if (!isDeleting && charIndex === currentPhrase.length) {
-      speed = 2200; // Pause at end of phrase
-      isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      phraseIndex = (phraseIndex + 1) % phrases.length;
-      speed = 400; // Pause before new phrase
-    }
-
-    setTimeout(type, speed);
+    typewriterTimeout = window.setTimeout(type, 500);
   }
 
-  // Start typewriter
-  setTimeout(type, 800);
+  document.addEventListener('astro:page-load', setupTypewriter);
+  document.addEventListener('astro:before-swap', () => {
+    if (typewriterTimeout) {
+      clearTimeout(typewriterTimeout);
+    }
+  });
 </script>

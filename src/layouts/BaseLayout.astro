@@ -1,8 +1,9 @@
 ---
-// BaseLayout.astro — Shared HTML shell with Aurora ambient background & spotlight tracking
+// BaseLayout.astro — Shared HTML shell with ClientRouter SPA transitions & GPU-optimized aurora
 import { siteMeta } from '../data/navigation';
 import Navbar from '../components/layout/Navbar.astro';
 import Footer from '../components/layout/Footer.astro';
+import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 
 interface Props {
@@ -31,6 +32,9 @@ const pageTitle = title === siteMeta.shortName
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
 
+    <!-- Astro ClientRouter for Instant SPA-like View Transitions -->
+    <ClientRouter />
+
     <!-- Primary Meta -->
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
@@ -53,64 +57,85 @@ const pageTitle = title === siteMeta.shortName
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- Fonts: Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.bunny.net" />
+    <!-- Fonts: Inter & JetBrains Mono with font-display swap -->
+    <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.bunny.net/css?family=inter:300,400,500,600,700,800|jetbrains-mono:400,500,600&display=swap"
+      href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800|jetbrains-mono:400,500&display=swap"
     />
   </head>
   <body class="bg-[#090d16] text-slate-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
     <!-- Skip to content (accessibility) -->
     <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
-    <!-- Interactive Mouse Spotlight -->
-    <div id="spotlight-cursor" aria-hidden="true"></div>
+    <!-- Persistent Interactive Mouse Spotlight -->
+    <div id="spotlight-cursor" transition:persist aria-hidden="true"></div>
 
-    <!-- Ambient Aurora Background Layer -->
-    <div class="aurora-bg" aria-hidden="true">
+    <!-- Persistent Ambient Aurora Background Layer -->
+    <div class="aurora-bg" transition:persist aria-hidden="true">
       <div class="aurora-blob aurora-1"></div>
       <div class="aurora-blob aurora-2"></div>
       <div class="aurora-blob aurora-3"></div>
       <div class="absolute inset-0 bg-grid-pattern opacity-40"></div>
     </div>
 
-    <!-- Main Navigation -->
+    <!-- Main Navigation (Persistent Layout with smooth active update) -->
     <Navbar />
 
-    <!-- Main Page Content -->
-    <main id="main-content" class="relative z-10 min-h-[calc(100vh-140px)]">
+    <!-- Main Page Content with smooth fade animation -->
+    <main id="main-content" transition:animate="fade" class="relative z-10 min-h-[calc(100vh-140px)]">
       <slot />
     </main>
 
     <!-- Footer -->
     <Footer />
 
-    <!-- Interactive Scripts: Spotlight cursor & Scroll Reveal -->
+    <!-- Interactive Scripts for SPA-like navigation -->
     <script>
-      // 1. Mouse Spotlight tracking
-      const spotlight = document.getElementById('spotlight-cursor');
-      if (spotlight && window.matchMedia('(pointer: fine)').matches) {
-        window.addEventListener('mousemove', (e) => {
-          spotlight.style.setProperty('--mouse-x', `${e.clientX}px`);
-          spotlight.style.setProperty('--mouse-y', `${e.clientY}px`);
-        }, { passive: true });
+      let spotlightInitialized = false;
+
+      function setupSpotlight() {
+        if (spotlightInitialized) return;
+        const spotlight = document.getElementById('spotlight-cursor');
+        if (spotlight && window.matchMedia('(pointer: fine)').matches) {
+          let ticking = false;
+          window.addEventListener('mousemove', (e) => {
+            if (!ticking) {
+              window.requestAnimationFrame(() => {
+                spotlight.style.setProperty('--mouse-x', `${e.clientX}px`);
+                spotlight.style.setProperty('--mouse-y', `${e.clientY}px`);
+                ticking = false;
+              });
+              ticking = true;
+            }
+          }, { passive: true });
+          spotlightInitialized = true;
+        }
       }
 
-      // 2. Intersection Observer for Scroll Reveal animations
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('revealed');
-              revealObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
-      );
+      function setupScrollReveal() {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
+        );
 
-      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+        document.querySelectorAll('.reveal:not(.revealed)').forEach((el) => {
+          revealObserver.observe(el);
+        });
+      }
+
+      // Initialize on first load and on every Astro view transition page load
+      document.addEventListener('astro:page-load', () => {
+        setupSpotlight();
+        setupScrollReveal();
+      });
     </script>
   </body>
 </html>

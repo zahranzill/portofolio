@@ -4,7 +4,7 @@
   /* ── Colors ── */
   --color-background: #090d16;
   --color-surface: #0f172a;
-  --color-surface-card: rgba(15, 23, 42, 0.75);
+  --color-surface-card: rgba(15, 23, 42, 0.85);
   --color-surface-hover: #1e293b;
   --color-border: #1e293b;
   --color-border-subtle: #334155;
@@ -39,10 +39,10 @@
   --radius-full: 9999px;
 
   /* ── Shadows ── */
-  --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
-  --shadow-glow-indigo: 0 0 35px -5px rgba(99, 102, 241, 0.25);
-  --shadow-glow-purple: 0 0 35px -5px rgba(139, 92, 246, 0.25);
-  --shadow-glow-cyan: 0 0 35px -5px rgba(6, 182, 212, 0.25);
+  --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.3);
+  --shadow-glow-indigo: 0 0 25px -5px rgba(99, 102, 241, 0.25);
+  --shadow-glow-purple: 0 0 25px -5px rgba(139, 92, 246, 0.25);
+  --shadow-glow-cyan: 0 0 25px -5px rgba(6, 182, 212, 0.25);
 }
 
 /* ── Base Styles ── */
@@ -71,15 +71,14 @@ body {
 
 /* ── Custom Scrollbar ── */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
   background: #090d16;
 }
 ::-webkit-scrollbar-thumb {
   background: #1e293b;
-  border-radius: 5px;
-  border: 2px solid #090d16;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #334155;
@@ -89,80 +88,85 @@ body {
 .bg-grid-pattern {
   background-size: 40px 40px;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
 }
 
-/* ── Aurora Ambient Lighting ── */
+/* ── High-Performance Aurora Ambient Lighting (GPU Optimized) ── */
 .aurora-bg {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
+  contain: strict;
+  transform: translate3d(0, 0, 0);
 }
 
 .aurora-blob {
   position: absolute;
-  filter: blur(100px);
+  filter: blur(45px);
   border-radius: 50%;
-  opacity: 0.28;
-  mix-blend-mode: screen;
+  opacity: 0.22;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  pointer-events: none;
 }
 
 .aurora-1 {
-  width: 550px;
-  height: 550px;
-  background: radial-gradient(circle, #6366f1 0%, transparent 70%);
-  top: -100px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(closest-side, rgba(99, 102, 241, 0.5), transparent);
+  top: -80px;
   left: 10%;
-  animation: aurora-float-1 18s ease-in-out infinite alternate;
+  animation: aurora-float-1 20s ease-in-out infinite alternate;
 }
 
 .aurora-2 {
-  width: 650px;
-  height: 650px;
-  background: radial-gradient(circle, #8b5cf6 0%, transparent 70%);
-  top: 30%;
-  right: -100px;
-  animation: aurora-float-2 22s ease-in-out infinite alternate;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(closest-side, rgba(139, 92, 246, 0.5), transparent);
+  top: 35%;
+  right: -80px;
+  animation: aurora-float-2 24s ease-in-out infinite alternate;
 }
 
 .aurora-3 {
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(closest-side, rgba(6, 182, 212, 0.4), transparent);
   bottom: 5%;
   left: 20%;
-  animation: aurora-float-3 20s ease-in-out infinite alternate;
+  animation: aurora-float-3 22s ease-in-out infinite alternate;
 }
 
 @keyframes aurora-float-1 {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(60px, 80px) scale(1.15); }
-  100% { transform: translate(-40px, 40px) scale(0.9); }
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(50px, 60px, 0) scale(1.1); }
+  100% { transform: translate3d(-30px, 30px, 0) scale(0.95); }
 }
 
 @keyframes aurora-float-2 {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-80px, -60px) scale(1.1); }
-  100% { transform: translate(40px, 50px) scale(0.95); }
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-60px, -50px, 0) scale(1.08); }
+  100% { transform: translate3d(30px, 40px, 0) scale(0.95); }
 }
 
 @keyframes aurora-float-3 {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(70px, -50px) scale(1.2); }
-  100% { transform: translate(-50px, -30px) scale(0.85); }
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(50px, -40px, 0) scale(1.12); }
+  100% { transform: translate3d(-40px, -20px, 0) scale(0.9); }
 }
 
-/* ── Interactive Spotlight Cursor ── */
+/* ── Interactive Spotlight Cursor (Throttled via rAF) ── */
 #spotlight-cursor {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  background: radial-gradient(600px circle at var(--mouse-x, 50vw) var(--mouse-y, 50vh), rgba(99, 102, 241, 0.08), transparent 80%);
-  transition: opacity 0.3s ease;
+  background: radial-gradient(550px circle at var(--mouse-x, 50vw) var(--mouse-y, 50vh), rgba(99, 102, 241, 0.07), transparent 80%);
+  will-change: background;
+  contain: strict;
 }
 
 /* ── Focus Styles ── */
@@ -212,61 +216,41 @@ body {
   background-clip: text;
 }
 
-/* ── Modern Glass Card ── */
+/* ── Optimized Modern Glass Card ── */
 .glass-card {
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .glass-card:hover {
-  border-color: rgba(129, 140, 248, 0.3);
-  box-shadow: 0 12px 40px -10px rgba(99, 102, 241, 0.25);
-  transform: translateY(-3px);
+  border-color: rgba(129, 140, 248, 0.35);
+  box-shadow: 0 8px 30px -8px rgba(99, 102, 241, 0.2);
+  transform: translateY(-2px);
 }
 
 /* ── Border Beam Effect ── */
 .border-beam-card {
   position: relative;
-  background: rgba(15, 23, 42, 0.7);
-  backdrop-filter: blur(16px);
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(8px);
   border-radius: 20px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.border-beam-card::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: 21px;
-  padding: 1px;
-  background: linear-gradient(90deg, transparent, rgba(129, 140, 248, 0.4), transparent);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.border-beam-card:hover::before {
-  opacity: 1;
-}
-
 /* ── Animations ── */
 @keyframes float-slow {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-10px) rotate(1.5deg); }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
 }
 
 @keyframes float-badge {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
+  50% { transform: translateY(-6px); }
 }
 
 .animate-float-slow {
@@ -285,7 +269,7 @@ body {
 @keyframes revealFadeUp {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -297,15 +281,15 @@ body {
   opacity: 0;
 }
 .reveal.revealed {
-  animation: revealFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: revealFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.stagger-1 { animation-delay: 0.08s; }
-.stagger-2 { animation-delay: 0.16s; }
-.stagger-3 { animation-delay: 0.24s; }
-.stagger-4 { animation-delay: 0.32s; }
-.stagger-5 { animation-delay: 0.40s; }
-.stagger-6 { animation-delay: 0.48s; }
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.10s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.20s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.30s; }
 
 /* ── Prose for detail pages ── */
 .prose h2 {
