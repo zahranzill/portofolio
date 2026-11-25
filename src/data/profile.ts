@@ -7,7 +7,7 @@ export const profile: Profile = {
   email: 'zahranzill@gmail.com',
   phone: '0822-1573-0132',
   location: 'Garut, Jawa Barat, Indonesia',
-  avatarUrl: '/images/profile/zahran.png',
+  avatarUrl: '/images/profile/zahran-headshot.png',
   cvUrl: '/cv/resume.pdf',
   github: 'https://github.com/zahranzill',
   linkedin: 'https://www.linkedin.com/in/muhamad-zahran-zillulah-4291bb448/',
