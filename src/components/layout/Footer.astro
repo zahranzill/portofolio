@@ -6,6 +6,7 @@ import IconLinkedin from '../icons/IconLinkedin.astro';
 import Mail from '@lucide/astro/icons/mail';
 
 const currentYear = new Date().getFullYear();
+const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent('Diskusi Proyek - ' + profile.name)}`;
 ---
 
 <footer class="relative z-10 mt-28 border-t border-slate-800/80 bg-slate-950/60 backdrop-blur-md">
@@ -43,9 +44,12 @@ const currentYear = new Date().getFullYear();
           <IconLinkedin size={18} />
         </a>
         <a
-          href={`mailto:${profile.email}`}
+          href={gmailComposeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-indigo-400 hover:bg-slate-800 hover:border-slate-700 hover:scale-105 transition-all shadow-sm"
-          aria-label="Kirimkan email"
+          aria-label="Kirim Email via Gmail"
+          title={`Kirim email ke ${profile.email}`}
         >
           <Mail size={18} />
         </a>
