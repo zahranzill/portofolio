@@ -3,9 +3,9 @@ import type { Profile } from '../types/index';
 export const profile: Profile = {
   name: 'Muhamad Zahran Zillulah, S.Kom.',
   title: 'IT / Web Developer',
-  bio: 'A passionate web developer focused on building clean, performant, and accessible digital experiences. I enjoy solving complex problems and turning ideas into well-crafted software.',
+  bio: 'Pengembang web yang berdedikasi membangun pengalaman digital yang bersih, berkinerja tinggi, dan mudah diakses. Senang memecahkan masalah kompleks dan mengubah ide menjadi perangkat lunak berkualitas.',
   email: 'your.email@example.com',
-  location: '[City, Country]',
+  location: 'Indonesia',
   avatarUrl: '/images/profile/zahran.png',
   cvUrl: '/cv/resume.pdf',
   github: 'https://github.com/yourusername',
@@ -14,17 +14,17 @@ export const profile: Profile = {
     {
       platform: 'GitHub',
       url: 'https://github.com/yourusername',
-      label: 'Visit my GitHub profile',
+      label: 'Kunjungi profil GitHub saya',
     },
     {
       platform: 'LinkedIn',
       url: 'https://linkedin.com/in/yourusername',
-      label: 'Connect on LinkedIn',
+      label: 'Terhubung di LinkedIn',
     },
     {
       platform: 'Email',
       url: 'mailto:your.email@example.com',
-      label: 'Send me an email',
+      label: 'Kirimkan pesan email',
     },
   ],
 };

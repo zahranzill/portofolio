@@ -1,6 +1,6 @@
 ---
 title: "Task Management Dashboard"
-description: "A responsive productivity and task tracking dashboard with real-time analytics."
+description: "Dashboard produktivitas dan pelacakan tugas responsif dengan analitik real-time."
 category: "Web App"
 thumbnail: "../../assets/images/projects/placeholder.svg"
 technologies: ["TypeScript", "Tailwind CSS", "Astro"]
@@ -12,38 +12,38 @@ status: "completed"
 order: 2
 ---
 
-## Overview
+## Ringkasan Proyek
 
-A clean and focused task management dashboard built for small teams and individual developers. It provides clear visibility into ongoing projects, task statuses, and personal velocity.
+Dashboard manajemen tugas yang bersih dan terfokus, dirancang untuk tim kecil maupun pengembang independen. Memberikan visibilitas yang jelas terhadap proyek yang sedang berjalan, status pekerjaan, dan produktivitas harian.
 
-## Background
+## Latar Belakang
 
-Many existing project tracking tools are overly complicated and cluttered. This project was developed to explore a minimalist, distraction-free interface for everyday task management.
+Banyak alat pelacak tugas yang terlalu rumit dan membingungkan. Proyek ini dikembangkan untuk menghadirkan antarmuka minimalis tanpa distraksi untuk manajemen aktivitas sehari-hari.
 
-## Problem Statement
+## Rumusan Masalah
 
-Users often waste time navigating convoluted menus just to check off simple daily goals or monitor sprint progress.
+Pengguna sering kali membuang waktu menavigasi menu yang rumit hanya untuk menandai tugas harian atau memantau progres sprint tim.
 
-## Objectives
+## Tujuan
 
-- Deliver a sub-second page load experience.
-- Maintain a clean, distraction-free user interface.
-- Provide responsive layouts suitable for both desktop and mobile viewports.
+- Menghadirkan waktu muat halaman di bawah satu detik (sub-second load).
+- Mempertahankan antarmuka pengguna yang bersih dan bebas distraksi.
+- Menyediakan tata letak responsif yang nyaman di perangkat seluler maupun desktop.
 
-## Solution
+## Solusi
 
-Designed and built a component-driven dashboard utilizing modern CSS utilities and modular TypeScript logic, keeping asset payload minimal.
+Merancang dan membangun dashboard berbasis komponen menggunakan utilitas CSS modern dan logika TypeScript modular, menjaga ukuran aset tetap minimal.
 
-## Development Process
+## Proses Pengembangan
 
-1. **Wireframing**: Planned layouts and information hierarchy.
-2. **Component Architecture**: Built reusable card, badge, and metric components.
-3. **Responsive Testing**: Verified breakpoints across mobile, tablet, and widescreen.
+1. **Wireframing**: Merencanakan tata letak dan hierarki informasi.
+2. **Arsitektur Komponen**: Membangun komponen kartu, badge, dan metrik yang reusable.
+3. **Pengujian Responsif**: Memverifikasi breakpoints di layar seluler, tablet, dan desktop.
 
-## Challenges
+## Tantangan
 
-Balancing dense information display with generous whitespace to maintain clarity without sacrificing data density.
+Menyeimbangkan tampilan data yang padat dengan whitespace yang cukup agar informasi tetap mudah dibaca tanpa mengorbankan fungsionalitas.
 
-## Results
+## Hasil & Pencapaian
 
-Achieved perfect Lighthouse performance scores and a seamless user experience across all tested devices.
+Meraih skor performa sempurna pada audit Google Lighthouse dan memberikan pengalaman pengguna yang sangat mulus di seluruh perangkat uji.

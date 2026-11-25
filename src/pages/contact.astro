@@ -1,5 +1,5 @@
 ---
-// contact.astro — Contact Page (/contact)
+// contact.astro — Halaman Kontak (/contact)
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
 import Button from '../components/ui/Button.astro';
@@ -14,23 +14,23 @@ import Send from '@lucide/astro/icons/send';
 ---
 
 <BaseLayout
-  title="Contact"
-  description={`Get in touch with ${profile.name} — available for software engineering roles, contract projects, and inquiries.`}
+  title="Kontak"
+  description={`Hubungi ${profile.name} — terbuka untuk peluang kerja software engineering, proyek kolaborasi, dan konsultasi.`}
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
     <div class="reveal">
       <SectionHeading
-        title="Get In Touch"
-        subtitle="I am actively exploring full-stack engineering roles, collaborative projects, and freelance engagements."
+        title="Hubungi Saya"
+        subtitle="Saya terbuka untuk peluang kerja sama full-stack engineering, proyek web baru, maupun diskusi profesional."
       />
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
       
-      <!-- Left: Direct Contact Methods -->
+      <!-- Kiri: Saluran Kontak Langsung -->
       <div class="space-y-4">
         
-        <!-- Email Card with 1-Click Copy -->
+        <!-- Kartu Email -->
         <div class="reveal glass-card rounded-2xl p-5 border border-slate-800 hover:border-indigo-500/40">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
@@ -38,7 +38,7 @@ import Send from '@lucide/astro/icons/send';
                 <Mail size={20} />
               </div>
               <div>
-                <p class="text-[11px] font-mono font-semibold text-slate-400 uppercase tracking-wider">Email Me</p>
+                <p class="text-[11px] font-mono font-semibold text-slate-400 uppercase tracking-wider">Email</p>
                 <a href={`mailto:${profile.email}`} class="text-sm font-semibold text-white hover:text-indigo-300 transition-colors">
                   {profile.email}
                 </a>
@@ -49,18 +49,18 @@ import Send from '@lucide/astro/icons/send';
               href={`mailto:${profile.email}`}
               class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-md shadow-indigo-600/20 transition-all"
             >
-              Compose
+              Kirim
             </a>
           </div>
         </div>
 
-        <!-- GitHub Profile Card -->
+        <!-- Kartu Profil GitHub -->
         <a
           href={profile.github}
           target="_blank"
           rel="noopener noreferrer"
           class="reveal stagger-1 flex items-center justify-between p-5 glass-card rounded-2xl border border-slate-800 hover:border-slate-700 group"
-          aria-label="GitHub Profile"
+          aria-label="Profil GitHub"
         >
           <div class="flex items-center gap-3">
             <div class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-white shrink-0 group-hover:scale-105 transition-transform">
@@ -76,13 +76,13 @@ import Send from '@lucide/astro/icons/send';
           <ExternalLink size={16} class="text-slate-500 group-hover:text-white transition-colors" />
         </a>
 
-        <!-- LinkedIn Profile Card -->
+        <!-- Kartu Profil LinkedIn -->
         <a
           href={profile.linkedin}
           target="_blank"
           rel="noopener noreferrer"
           class="reveal stagger-2 flex items-center justify-between p-5 glass-card rounded-2xl border border-slate-800 hover:border-cyan-500/40 group"
-          aria-label="LinkedIn Profile"
+          aria-label="Profil LinkedIn"
         >
           <div class="flex items-center gap-3">
             <div class="w-11 h-11 rounded-xl bg-cyan-950/40 border border-cyan-800/40 flex items-center justify-center text-cyan-400 shrink-0 group-hover:scale-105 transition-transform">
@@ -98,56 +98,56 @@ import Send from '@lucide/astro/icons/send';
           <ExternalLink size={16} class="text-slate-500 group-hover:text-white transition-colors" />
         </a>
 
-        <!-- Location Card -->
+        <!-- Kartu Domisili / Lokasi -->
         <div class="reveal stagger-3 flex items-center gap-3 p-5 glass-card rounded-2xl border border-slate-800">
           <div class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 shrink-0">
             <MapPin size={20} />
           </div>
           <div>
-            <p class="text-[11px] font-mono font-semibold text-slate-400 uppercase tracking-wider">Based In</p>
+            <p class="text-[11px] font-mono font-semibold text-slate-400 uppercase tracking-wider">Lokasi</p>
             <p class="text-sm font-semibold text-white">{profile.location}</p>
           </div>
         </div>
 
       </div>
 
-      <!-- Right: CV Download & Fast Message -->
+      <!-- Kanan: Unduh CV & Kirim Pesan Cepat -->
       <div class="space-y-6">
         
-        <!-- CV Download Highlight Box -->
+        <!-- Kotak Sorotan Unduh CV -->
         <div class="reveal relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-900 via-slate-900 to-purple-900 border border-indigo-500/30 p-7 text-white shadow-xl">
           <div class="relative z-10">
             <span class="px-2.5 py-1 rounded-md text-[10px] font-mono uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
-              Verified Resume
+              Resume Terverifikasi
             </span>
-            <h3 class="text-xl font-bold mt-3">Download Curriculum Vitae</h3>
+            <h3 class="text-xl font-bold mt-3">Unduh Curriculum Vitae</h3>
             <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Detailed breakdown of software engineering experience, academic coursework, verified skills, and project accomplishments in PDF format.
+              Dapatkan rincian lengkap mengenai pengalaman rekayasa perangkat lunak, riwayat pendidikan, keahlian terverifikasi, dan pencapaian proyek dalam format PDF.
             </p>
             <div class="mt-6">
               <Button href={profile.cvUrl} variant="gradient" size="md" download>
                 <Download size={16} />
-                <span>Download CV (PDF)</span>
+                <span>Unduh CV (PDF)</span>
               </Button>
             </div>
           </div>
         </div>
 
-        <!-- Quick Message Prompt -->
+        <!-- Opsi Tulis Pesan Cepat -->
         <div class="reveal stagger-1 glass-card rounded-2xl p-6 border border-slate-800">
           <h3 class="text-sm font-bold text-white mb-2 flex items-center gap-2">
             <Send size={15} class="text-indigo-400" />
-            <span>Send a Quick Message</span>
+            <span>Kirim Pesan Cepat</span>
           </h3>
           <p class="text-xs text-slate-400 leading-relaxed mb-4">
-            Prefer direct email? Click below to launch your default mail client with a pre-filled subject line.
+            Ingin mengirim pesan langsung? Klik tombol di bawah untuk membuka aplikasi email Anda dengan subjek yang telah disiapkan.
           </p>
           <a
-            href={`mailto:${profile.email}?subject=Project%20Inquiry%20-%20Muhamad%20Zahran%20Zillulah`}
+            href={`mailto:${profile.email}?subject=Diskusi%20Proyek%20-%20Muhamad%20Zahran%20Zillulah`}
             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition-colors"
           >
             <Mail size={14} />
-            <span>Open Email Composer</span>
+            <span>Buka Aplikasi Email</span>
           </a>
         </div>
 

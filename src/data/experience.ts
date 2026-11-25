@@ -1,78 +1,55 @@
 import type { ExperienceItem } from '../types/index';
 
 export const experiences: ExperienceItem[] = [
-  // ── Work Experience ────────────────────────────────────────────────────────
+  // ── Pengalaman Kerja ────────────────────────────────────────────────────────
   {
     id: 'work-placeholder',
     type: 'work',
-    title: '[Job Title]',
-    organization: '[Company Name]',
-    location: '[City, Country]',
-    startDate: 'YYYY-MM',
+    title: '[Posisi / Pekerjaan]',
+    organization: '[Nama Perusahaan / Organisasi]',
+    location: '[Kota, Indonesia]',
+    startDate: '2024-01',
     endDate: undefined,
     current: true,
-    description: 'Replace this with a description of your role and responsibilities.',
+    description: 'Jelaskan peran, tanggung jawab, dan dampak kontribusi Anda dalam pengembangan perangkat lunak di perusahaan ini.',
     highlights: [
-      'Key achievement or responsibility 1',
-      'Key achievement or responsibility 2',
+      'Pencapaian utama atau kontribusi proyek 1',
+      'Pencapaian utama atau kontribusi proyek 2',
     ],
     url: 'https://company-website.com',
   },
 
-  // ── Internship ────────────────────────────────────────────────────────────
+  // ── Magang ────────────────────────────────────────────────────────────────
   {
     id: 'internship-placeholder',
     type: 'internship',
-    title: '[Internship Position]',
-    organization: '[Company Name]',
-    location: '[City, Country]',
-    startDate: 'YYYY-MM',
-    endDate: 'YYYY-MM',
+    title: '[Posisi Magang]',
+    organization: '[Nama Perusahaan]',
+    location: '[Kota, Indonesia]',
+    startDate: '2023-06',
+    endDate: '2023-12',
     current: false,
-    description: 'Replace this with a description of your internship.',
+    description: 'Jelaskan pengalaman magang, proyek yang berhasil diselesaikan, dan teknologi yang dipelajari.',
     highlights: [
-      'Key learning or contribution 1',
-      'Key learning or contribution 2',
+      'Pembelajaran atau kontribusi penting 1',
+      'Pembelajaran atau kontribusi penting 2',
     ],
   },
 
-  // ── Education ─────────────────────────────────────────────────────────────
+  // ── Pendidikan ─────────────────────────────────────────────────────────────
   {
     id: 'education-placeholder',
     type: 'education',
-    title: '[Degree / Program Name]',
-    organization: '[University / Institution Name]',
-    location: '[City, Country]',
-    startDate: 'YYYY-MM',
-    endDate: 'YYYY-MM',
+    title: 'Sarjana Ilmu Komputer (S.Kom.)',
+    organization: '[Nama Universitas / Perguruan Tinggi]',
+    location: '[Kota, Indonesia]',
+    startDate: '2020-09',
+    endDate: '2024-08',
     current: false,
-    description: 'Replace with your field of study and any relevant coursework.',
+    description: 'Menyelesaikan studi Ilmu Komputer dengan fokus pada rekayasa perangkat lunak, struktur data, algoritma, dan arsitektur sistem.',
     highlights: [
-      'GPA: [X.XX / 4.00]',
-      'Relevant coursework or achievements',
+      'IPK: [3.XX / 4.00]',
+      'Mata kuliah relevan dan pencapaian akademik',
     ],
   },
-
-  // ── Organizational ────────────────────────────────────────────────────────
-  // {
-  //   id: 'org-placeholder',
-  //   type: 'organization',
-  //   title: '[Position / Role]',
-  //   organization: '[Organization Name]',
-  //   startDate: 'YYYY-MM',
-  //   endDate: 'YYYY-MM',
-  //   current: false,
-  //   description: 'Replace with your organizational role description.',
-  // },
-
-  // ── Freelance ─────────────────────────────────────────────────────────────
-  // {
-  //   id: 'freelance-placeholder',
-  //   type: 'freelance',
-  //   title: 'Freelance Web Developer',
-  //   organization: 'Self-employed',
-  //   startDate: 'YYYY-MM',
-  //   current: false,
-  //   description: 'Replace with your freelance work description.',
-  // },
 ];

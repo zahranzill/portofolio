@@ -1,5 +1,5 @@
 ---
-// 404.astro — Custom 404 Page in modern dark tech aesthetic
+// 404.astro — Halaman 404 Kustom dalam estetika dark tech modern
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/ui/Button.astro';
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
@@ -7,8 +7,8 @@ import Search from '@lucide/astro/icons/search';
 ---
 
 <BaseLayout
-  title="Page Not Found"
-  description="The page you are looking for does not exist."
+  title="Halaman Tidak Ditemukan"
+  description="Halaman yang Anda tuju tidak dapat ditemukan."
 >
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-32 flex flex-col items-center justify-center text-center">
     
@@ -25,19 +25,19 @@ import Search from '@lucide/astro/icons/search';
     </div>
 
     <h1 class="text-2xl sm:text-3xl font-extrabold text-white">
-      Page Not Found
+      Halaman Tidak Ditemukan
     </h1>
     <p class="mt-3 text-sm text-slate-400 max-w-sm leading-relaxed">
-      The route you requested could not be resolved. It might have been moved or doesn't exist.
+      Rute atau tautan yang Anda cari tidak tersedia atau mungkin telah dipindahkan.
     </p>
 
     <div class="mt-8 flex flex-wrap gap-3 justify-center">
       <Button href="/" size="md" variant="gradient">
         <ArrowLeft size={15} />
-        <span>Return to Home</span>
+        <span>Kembali ke Beranda</span>
       </Button>
       <Button href="/projects" size="md" variant="outline">
-        <span>Browse Projects</span>
+        <span>Jelajahi Proyek</span>
       </Button>
     </div>
 

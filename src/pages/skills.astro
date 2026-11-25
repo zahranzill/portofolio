@@ -1,44 +1,52 @@
 ---
-// skills.astro — Skills Page (/skills)
-import BaseLayout from "../layouts/BaseLayout.astro";
-import SectionHeading from "../components/ui/SectionHeading.astro";
-import SkillCard from "../components/skills/SkillCard.astro";
-import { skillCategories } from "../data/skills";
-import { profile } from "../data/profile";
+// skills.astro — Halaman Keahlian (/skills)
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import SkillCard from '../components/skills/SkillCard.astro';
+import { skillCategories } from '../data/skills';
+import { profile } from '../data/profile';
 ---
 
 <BaseLayout
-  title="Skills"
-  description={`Technical skills and proficiency breakdown of ${profile.name} — frontend, backend, databases, and tooling.`}
+  title="Keahlian"
+  description={`Rincian keahlian teknis dan tingkat kemahiran ${profile.name} — frontend, backend, database, dan development tools.`}
 >
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
     <div class="reveal">
       <SectionHeading
-        title="Skills & Technologies"
-        subtitle="A comprehensive overview of my technical capabilities, organized by specialized domain."
+        title="Keahlian & Teknologi"
+        subtitle="Gambaran komprehensif mengenai kemampuan teknis saya, dikelompokkan berdasarkan domain spesialisasi."
       />
     </div>
 
-    <!-- Skill Level Legend -->
+    <!-- Skala Kemahiran Legend -->
     <div class="reveal mb-10 flex flex-wrap gap-4 items-center p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-md">
-      <span class="text-xs font-mono font-medium text-slate-400 uppercase tracking-wider">Proficiency Scale:</span>
-      {(['Expert', 'Advanced', 'Intermediate', 'Beginner'] as const).map((level) => (
-        <div class="flex items-center gap-2">
-          <span class:list={[
-            'w-2 h-2 rounded-full',
-            level === 'Expert' ? 'bg-cyan-400' :
-            level === 'Advanced' ? 'bg-indigo-400' :
-            level === 'Intermediate' ? 'bg-purple-400' : 'bg-slate-500'
-          ]} aria-hidden="true" />
-          <span class="text-xs font-mono text-slate-300">{level}</span>
-        </div>
-      ))}
+      <span class="text-xs font-mono font-medium text-slate-400 uppercase tracking-wider">Tingkat Kemahiran:</span>
+      {(['Expert', 'Advanced', 'Intermediate', 'Beginner'] as const).map((level) => {
+        const labels = {
+          Expert: 'Mahir (Expert)',
+          Advanced: 'Tingkat Lanjut (Advanced)',
+          Intermediate: 'Menengah (Intermediate)',
+          Beginner: 'Dasar (Beginner)',
+        };
+        return (
+          <div class="flex items-center gap-2">
+            <span class:list={[
+              'w-2 h-2 rounded-full',
+              level === 'Expert' ? 'bg-cyan-400' :
+              level === 'Advanced' ? 'bg-indigo-400' :
+              level === 'Intermediate' ? 'bg-purple-400' : 'bg-slate-500'
+            ]} aria-hidden="true" />
+            <span class="text-xs font-mono text-slate-300">{labels[level]}</span>
+          </div>
+        );
+      })}
     </div>
 
-    <!-- Skills Grid -->
+    <!-- Grid Keahlian -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {skillCategories.map((category, i) => (
-        <div class:list={["reveal", `stagger-${Math.min(i + 1, 6)}`]}>
+        <div class:list={['reveal', `stagger-${Math.min(i + 1, 6)}`]}>
           <SkillCard category={category} />
         </div>
       ))}

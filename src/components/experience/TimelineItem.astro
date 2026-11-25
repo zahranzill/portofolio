@@ -1,8 +1,8 @@
 ---
 // TimelineItem.astro — Modern timeline item with glowing line & dark glass card
-import type { ExperienceItem } from "../../types/index";
-import MapPin from "@lucide/astro/icons/map-pin";
-import Building from "@lucide/astro/icons/building";
+import type { ExperienceItem } from '../../types/index';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Building from '@lucide/astro/icons/building';
 
 interface Props {
   item: ExperienceItem;
@@ -12,35 +12,31 @@ interface Props {
 const { item, isLast = false } = Astro.props;
 
 const typeConfig: Record<string, { label: string; badgeClass: string }> = {
-  work: { label: 'Work', badgeClass: 'bg-indigo-950/60 text-indigo-300 border-indigo-800/60' },
-  internship: { label: 'Internship', badgeClass: 'bg-cyan-950/60 text-cyan-300 border-cyan-800/60' },
-  education: { label: 'Education', badgeClass: 'bg-emerald-950/60 text-emerald-300 border-emerald-800/60' },
-  organization: { label: 'Organization', badgeClass: 'bg-amber-950/60 text-amber-300 border-amber-800/60' },
+  work: { label: 'Pekerjaan', badgeClass: 'bg-indigo-950/60 text-indigo-300 border-indigo-800/60' },
+  internship: { label: 'Magang', badgeClass: 'bg-cyan-950/60 text-cyan-300 border-cyan-800/60' },
+  education: { label: 'Pendidikan', badgeClass: 'bg-emerald-950/60 text-emerald-300 border-emerald-800/60' },
+  organization: { label: 'Organisasi', badgeClass: 'bg-amber-950/60 text-amber-300 border-amber-800/60' },
   freelance: { label: 'Freelance', badgeClass: 'bg-purple-950/60 text-purple-300 border-purple-800/60' },
 };
 
-function formatDateRange(
-  start: string,
-  end?: string,
-  current?: boolean,
-): string {
+function formatDateRange(start: string, end?: string, current?: boolean): string {
+  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
   function fmt(str: string): string {
-    const [year, month] = str.split("-");
-    return new Date(Number(year), Number(month) - 1).toLocaleDateString(
-      "en-US",
-      {
-        year: "numeric",
-        month: "short",
-      },
-    );
+    const [year, month] = str.split('-');
+    const mIndex = Number(month) - 1;
+    const mName = monthNames[mIndex] || month;
+    return `${mName} ${year}`;
   }
-  return `${fmt(start)} — ${current ? "Present" : end ? fmt(end) : "Present"}`;
+  return `${fmt(start)} — ${current ? 'Sekarang' : end ? fmt(end) : 'Sekarang'}`;
 }
 
-const config = typeConfig[item.type] ?? { label: item.type, badgeClass: 'bg-slate-800 text-slate-300 border-slate-700' };
+const config = typeConfig[item.type] ?? {
+  label: item.type,
+  badgeClass: "bg-slate-800 text-slate-300 border-slate-700",
+};
 ---
 
-<div class:list={["relative pl-10", !isLast && "pb-8"]}>
+<div class:list={['relative pl-10', !isLast && 'pb-8']}>
   <!-- Glowing gradient line -->
   {!isLast && (
     <span
@@ -66,12 +62,15 @@ const config = typeConfig[item.type] ?? { label: item.type, badgeClass: 'bg-slat
           <span class="flex items-center gap-1.5 text-xs sm:text-sm text-slate-300">
             <Building size={14} class="text-indigo-400 shrink-0" />
             {item.url ? (
-              <a href={item.url} target="_blank" rel="noopener noreferrer" class="hover:text-indigo-300 hover:underline transition-colors">
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-indigo-300 hover:underline transition-colors"
+              >
                 {item.organization}
               </a>
-            ) : (
-              item.organization
-            )}
+            ) : item.organization}
           </span>
           {item.location && (
             <span class="flex items-center gap-1.5 text-xs sm:text-sm text-slate-400">
@@ -85,7 +84,7 @@ const config = typeConfig[item.type] ?? { label: item.type, badgeClass: 'bg-slat
       <div class="flex items-center gap-2 shrink-0">
         <span
           class:list={[
-            'inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-mono border',
+            "inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-mono border",
             config.badgeClass,
           ]}
         >
@@ -94,7 +93,7 @@ const config = typeConfig[item.type] ?? { label: item.type, badgeClass: 'bg-slat
         {item.current && (
           <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-mono border bg-emerald-950/60 text-emerald-300 border-emerald-800/60">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            Current
+            Aktif
           </span>
         )}
       </div>
@@ -106,14 +105,19 @@ const config = typeConfig[item.type] ?? { label: item.type, badgeClass: 'bg-slat
     </p>
 
     <!-- Description -->
-    <p class="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">{item.description}</p>
+    <p class="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+      {item.description}
+    </p>
 
     <!-- Highlights -->
     {item.highlights && item.highlights.length > 0 && (
       <ul class="mt-3 space-y-1.5" role="list">
         {item.highlights.map((h) => (
           <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-400">
-            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0" aria-hidden="true" />
+            <span
+              class="mt-1.5 w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0"
+              aria-hidden="true"
+            />
             <span>{h}</span>
           </li>
         ))}

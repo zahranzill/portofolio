@@ -1,5 +1,5 @@
 ---
-// index.astro — Redesigned Home Page (/) with 2-Column Hero & Bento Grid
+// index.astro — Halaman Beranda (/)
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/ui/Button.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
@@ -25,19 +25,18 @@ const featuredProjects = allProjects
   .filter((p) => p.data.featured)
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 
-// Top skills summary
 const topCategories = skillCategories.slice(0, 3);
 ---
 
 <BaseLayout
-  title="Home"
-  description={`${profile.name} — ${profile.title}. Modern developer portfolio built with Astro and TypeScript.`}
+  title="Beranda"
+  description={`${profile.name} — ${profile.title}. Portofolio pengembang web modern yang dibangun dengan Astro dan TypeScript.`}
 >
   <!-- ── 1. Hero Section (2-Column Balanced Layout) ────────────────────────── -->
   <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-20 pb-20">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
       
-      <!-- Left Column: Intro, Typewriter & CTAs -->
+      <!-- Kolom Kiri: Intro, Typewriter & Tombol Aksi -->
       <div class="lg:col-span-7">
         <!-- Status Pill -->
         <div class="reveal inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-emerald-500/30 text-xs font-medium text-emerald-400 mb-6 backdrop-blur-md shadow-lg shadow-emerald-950/20">
@@ -45,20 +44,20 @@ const topCategories = skillCategories.slice(0, 3);
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
           </span>
-          <span>Available for Freelance & Full-Time</span>
+          <span>Tersedia untuk Freelance & Full-Time</span>
         </div>
 
-        <!-- Name & Main Heading -->
+        <!-- Nama & Judul Utama -->
         <h1 class="reveal stagger-1 text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white">
-          Hi, I'm <span class="gradient-text-indigo">Zahran</span>
+          Halo, saya <span class="gradient-text-indigo">Zahran</span>
         </h1>
 
-        <!-- Full Title with Academic Degree (S.Kom.) -->
+        <!-- Nama Lengkap & Gelar Akademik -->
         <p class="reveal stagger-2 mt-2 text-base sm:text-xl font-medium text-slate-300">
           {profile.name}
         </p>
 
-        <!-- Dynamic Typewriter Subheading -->
+        <!-- Subjudul Typewriter Dinamis -->
         <div class="reveal stagger-2 mt-4 flex items-center gap-2 text-lg sm:text-xl font-mono text-cyan-400">
           <Code size={20} class="text-cyan-400 shrink-0" />
           <span id="typewriter-text" class="font-semibold border-r-2 border-cyan-400 pr-1 animate-pulse">
@@ -66,33 +65,33 @@ const topCategories = skillCategories.slice(0, 3);
           </span>
         </div>
 
-        <!-- Bio Paragraph -->
+        <!-- Paragraf Bio -->
         <p class="reveal stagger-3 mt-5 text-sm sm:text-base text-slate-400 leading-relaxed max-w-xl">
           {profile.bio}
         </p>
 
-        <!-- Action CTAs -->
+        <!-- Tombol Aksi CTA -->
         <div class="reveal stagger-4 mt-8 flex flex-wrap gap-3">
           <Button href="/projects" size="lg" variant="gradient">
             <Sparkles size={16} />
-            <span>Explore Projects</span>
+            <span>Jelajahi Proyek</span>
             <ArrowRight size={16} />
           </Button>
           <Button href={profile.cvUrl} size="lg" variant="outline" download>
             <Download size={16} />
-            <span>Download CV</span>
+            <span>Unduh CV</span>
           </Button>
         </div>
 
-        <!-- Quick Verified Feature Chips -->
+        <!-- Feature Chips Terverifikasi -->
         <div class="reveal stagger-5 mt-10 pt-6 border-t border-slate-800/80 flex flex-wrap gap-4 text-xs font-mono text-slate-400">
           <div class="flex items-center gap-1.5">
             <GraduationCap size={15} class="text-indigo-400" />
-            <span class="text-slate-200">S.Kom. Graduate</span>
+            <span class="text-slate-200">Lulusan S.Kom.</span>
           </div>
           <div class="flex items-center gap-1.5">
             <Zap size={15} class="text-amber-400" />
-            <span class="text-slate-200">60 FPS Fast SSG</span>
+            <span class="text-slate-200">SSG Cepat 60 FPS</span>
           </div>
           <div class="flex items-center gap-1.5">
             <ShieldCheck size={15} class="text-emerald-400" />
@@ -101,7 +100,7 @@ const topCategories = skillCategories.slice(0, 3);
         </div>
       </div>
 
-      <!-- Right Column: Professional Portrait Showcase -->
+      <!-- Kolom Kanan: Showcase Foto Portofolio Profesional -->
       <div class="lg:col-span-5 reveal stagger-3">
         <HeroPhoto />
       </div>
@@ -109,84 +108,84 @@ const topCategories = skillCategories.slice(0, 3);
     </div>
   </section>
 
-  <!-- ── 2. Bento Grid Showcase (Interactive Highlights) ───────────────────── -->
+  <!-- ── 2. Bento Grid Showcase ────────────────────────────────────────────── -->
   <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
     <div class="reveal mb-10">
       <SectionHeading
-        title="Developer Snapshot"
-        subtitle="A quick overview of my capabilities, background, and development standards."
+        title="Sekilas Profil Pengembang"
+        subtitle="Gambaran ringkas mengenai kemampuan teknis, latar belakang, dan standar pengembangan saya."
       />
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       
-      <!-- Bento 1: Core Competency & Education (Span 2) -->
+      <!-- Bento 1: Pendidikan & Keahlian Inti (Span 2) -->
       <div class="md:col-span-2 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between reveal stagger-1">
         <div>
           <div class="flex items-center gap-2 text-indigo-400 text-xs font-mono uppercase tracking-wider mb-2">
             <GraduationCap size={16} />
-            <span>Academic & Professional Foundation</span>
+            <span>Fondasi Akademik & Profesional</span>
           </div>
           <h3 class="text-xl sm:text-2xl font-bold text-white">
-            Bachelor of Computer Science (S.Kom.)
+            Sarjana Ilmu Komputer (S.Kom.)
           </h3>
           <p class="mt-3 text-sm text-slate-400 leading-relaxed">
-            Equipped with strong theoretical algorithms, database architecture, and software engineering principles. Dedicated to translating complex requirements into modern, maintainable web systems.
+            Memiliki pemahaman mendalam pada algoritma, rekayasa perangkat lunak, dan arsitektur basis data. Berdedikasi menerjemahkan kebutuhan bisnis yang rumit menjadi aplikasi web yang efisien, mudah dikembangkan, dan mudah dipelihara.
           </p>
         </div>
 
         <div class="mt-6 pt-6 border-t border-slate-800/80 flex flex-wrap gap-6 text-xs text-slate-300 font-mono">
           <div>
             <span class="text-2xl font-bold text-indigo-400 block font-sans">{allProjects.length}</span>
-            <span>Total Projects</span>
+            <span>Total Proyek</span>
           </div>
           <div>
             <span class="text-2xl font-bold text-cyan-400 block font-sans">
               {skillCategories.reduce((acc, c) => acc + c.skills.length, 0)}+
             </span>
-            <span>Mastered Skills</span>
+            <span>Keahlian Dikuasai</span>
           </div>
           <div>
             <span class="text-2xl font-bold text-emerald-400 block font-sans">100%</span>
-            <span>Static Performance</span>
+            <span>Performa Statis</span>
           </div>
         </div>
       </div>
 
-      <!-- Bento 2: Modern Tech Stack (Span 1) -->
+      <!-- Bento 2: Ekosistem Teknologi (Span 1) -->
       <div class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between reveal stagger-2">
         <div>
           <div class="flex items-center gap-2 text-cyan-400 text-xs font-mono uppercase tracking-wider mb-2">
             <Layers size={16} />
-            <span>Tech Ecosystem</span>
+            <span>Ekosistem Teknologi</span>
           </div>
           <h3 class="text-lg font-bold text-white">
             Modern Web Stack
           </h3>
           <p class="mt-2 text-xs text-slate-400 leading-relaxed">
-            Specialized in blazing-fast modern technologies.
+            Spesialisasi dalam teknologi web modern yang berkinerja tinggi.
           </p>
           <div class="mt-4 flex flex-wrap gap-1.5">
-            {['Astro', 'TypeScript', 'Tailwind v4', 'Node.js', 'PostgreSQL', 'Git', 'Vercel'].map((t) => (
+            {['Astro', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL', 'Git', 'Vercel'].map((t) => (
               <Badge label={t} variant="accent" />
             ))}
           </div>
         </div>
         <div class="mt-6">
           <Button href="/skills" size="sm" variant="ghost">
-            <span>Explore all skills</span>
+            <span>Lihat semua keahlian</span>
             <ArrowRight size={13} />
           </Button>
         </div>
       </div>
 
-      <!-- Bento 3: Development Philosophy (Span 1) -->
+      <!-- Bento 3: Filosofi Pengembangan (Span 1) -->
       <div class="glass-card rounded-2xl p-6 sm:p-8 reveal stagger-3">
         <div class="flex items-center gap-2 text-purple-400 text-xs font-mono uppercase tracking-wider mb-2">
           <Zap size={16} />
-          <span>Core Values</span>
+          <span>Nilai Utama</span>
         </div>
-        <h3 class="text-lg font-bold text-white">Clean & Efficient</h3>
+        <h3 class="text-lg font-bold text-white">Bersih & Efisien</h3>
         <ul class="mt-3 space-y-2 text-xs text-slate-400">
           <li class="flex items-center gap-2">
             <Check size={14} class="text-emerald-400 shrink-0" />
@@ -194,31 +193,31 @@ const topCategories = skillCategories.slice(0, 3);
           </li>
           <li class="flex items-center gap-2">
             <Check size={14} class="text-emerald-400 shrink-0" />
-            <span>Accessible (WCAG) & Mobile Responsive</span>
+            <span>Aksesibilitas WCAG & Ramah Seluler</span>
           </li>
           <li class="flex items-center gap-2">
             <Check size={14} class="text-emerald-400 shrink-0" />
-            <span>Lightweight zero-bloat architecture</span>
+            <span>Arsitektur ringan tanpa bloatware</span>
           </li>
         </ul>
       </div>
 
-      <!-- Bento 4: Fast Connect & Direct Action (Span 2) -->
+      <!-- Bento 4: Hubungi Cepat (Span 2) -->
       <div class="md:col-span-2 glass-card rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 reveal stagger-4">
         <div>
-          <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">Direct Collaboration</span>
-          <h3 class="text-xl font-bold text-white mt-1">Ready to start a project?</h3>
+          <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">Kolaborasi Langsung</span>
+          <h3 class="text-xl font-bold text-white mt-1">Siap memulai proyek bersama?</h3>
           <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-md">
-            Reach out via email or connect on professional networks to discuss opportunities.
+            Hubungi saya melalui email atau jejaring profesional untuk mendiskusikan peluang kerja sama.
           </p>
         </div>
         <div class="flex items-center gap-3 shrink-0">
           <Button href="/contact" size="md" variant="gradient">
             <Mail size={15} />
-            <span>Contact Me</span>
+            <span>Hubungi Saya</span>
           </Button>
           <Button href="/about" size="md" variant="outline">
-            <span>About Me</span>
+            <span>Tentang Saya</span>
           </Button>
         </div>
       </div>
@@ -226,16 +225,16 @@ const topCategories = skillCategories.slice(0, 3);
     </div>
   </section>
 
-  <!-- ── 3. Featured Projects ──────────────────────────────────────────────── -->
+  <!-- ── 3. Proyek Pilihan ──────────────────────────────────────────────────── -->
   {featuredProjects.length > 0 && (
     <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <SectionHeading
-          title="Featured Projects"
-          subtitle="A selection of software, applications, and tools I've built."
+          title="Proyek Pilihan"
+          subtitle="Pilihan aplikasi, sistem, dan alat yang telah saya rancang dan kembangkan."
         />
         <Button href="/projects" size="sm" variant="ghost">
-          <span>View all {allProjects.length} projects</span>
+          <span>Lihat semua {allProjects.length} proyek</span>
           <ArrowRight size={14} />
         </Button>
       </div>
@@ -250,15 +249,15 @@ const topCategories = skillCategories.slice(0, 3);
     </section>
   )}
 
-  <!-- ── 4. Skills & Competencies Overview ─────────────────────────────────── -->
+  <!-- ── 4. Ringkasan Keahlian ─────────────────────────────────────────────── -->
   <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
     <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
       <SectionHeading
-        title="Skills & Technologies"
-        subtitle="Key technologies and tools I utilize in day-to-day development."
+        title="Keahlian & Teknologi"
+        subtitle="Teknologi dan alat utama yang saya gunakan dalam pengembangan perangkat lunak."
       />
       <Button href="/skills" size="sm" variant="ghost">
-        <span>View full skill breakdown</span>
+        <span>Lihat rincian keahlian lengkap</span>
         <ArrowRight size={14} />
       </Button>
     </div>
@@ -275,32 +274,31 @@ const topCategories = skillCategories.slice(0, 3);
     </div>
   </section>
 
-  <!-- ── 5. High-Impact Call to Action ────────────────────────────────────── -->
+  <!-- ── 5. Call to Action ─────────────────────────────────────────────────── -->
   <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
     <div class="reveal relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-950 via-slate-900 to-purple-950 border border-indigo-500/30 p-10 sm:p-14 text-center shadow-2xl">
-      <!-- Glow ambient orbs -->
       <div class="absolute -top-20 -left-20 w-60 h-60 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
       <div class="absolute -bottom-20 -right-20 w-60 h-60 bg-purple-500/20 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
 
       <div class="relative z-10 max-w-2xl mx-auto">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-mono font-medium mb-4">
           <Sparkles size={13} />
-          <span>Get In Touch</span>
+          <span>Mari Terhubung</span>
         </span>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-          Let's Build Something Remarkable
+          Mari Bangun Sesuatu yang Luar Biasa Bersama
         </h2>
         <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-          Whether you need a full-stack web application, a performance-optimized frontend, or want to collaborate on innovative ideas — my inbox is always open.
+          Baik Anda membutuhkan aplikasi web full-stack, optimasi performa frontend, maupun ingin berkolaborasi dalam proyek inovatif — saya siap berdiskusi.
         </p>
 
         <div class="mt-8 flex flex-wrap justify-center gap-3">
           <Button href="/contact" size="lg" variant="gradient">
             <Mail size={16} />
-            <span>Start a Conversation</span>
+            <span>Mulai Percakapan</span>
           </Button>
           <Button href={profile.github} size="lg" variant="outline" external>
-            <span>GitHub Profile</span>
+            <span>Profil GitHub</span>
           </Button>
         </div>
       </div>
@@ -308,7 +306,7 @@ const topCategories = skillCategories.slice(0, 3);
   </section>
 </BaseLayout>
 
-<!-- Typewriter animation script with Astro page-load support -->
+<!-- Typewriter animation script -->
 <script>
   let typewriterTimeout: number | undefined;
 
@@ -320,8 +318,8 @@ const topCategories = skillCategories.slice(0, 3);
     const phrases = [
       'IT / Web Developer',
       'Full-Stack Developer',
-      'Astro & TypeScript Enthusiast',
-      'Clean Architecture Advocate',
+      'Spesialis Astro & TypeScript',
+      'Penerap Clean Architecture',
     ];
 
     let phraseIndex = 0;
@@ -347,12 +345,12 @@ const topCategories = skillCategories.slice(0, 3);
       let speed = isDeleting ? 35 : 75;
 
       if (!isDeleting && charIndex === currentPhrase.length) {
-        speed = 2200; // Pause at end of phrase
+        speed = 2200;
         isDeleting = true;
       } else if (isDeleting && charIndex === 0) {
         isDeleting = false;
         phraseIndex = (phraseIndex + 1) % phrases.length;
-        speed = 350; // Pause before new phrase
+        speed = 350;
       }
 
       typewriterTimeout = window.setTimeout(type, speed);

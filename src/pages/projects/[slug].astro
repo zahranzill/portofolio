@@ -1,16 +1,16 @@
 ---
-// projects/[slug].astro — Dynamic Project Detail Page
-import { getCollection, render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Button from '../../components/ui/Button.astro';
-import Badge from '../../components/ui/Badge.astro';
-import { Image } from 'astro:assets';
-import ExternalLink from '@lucide/astro/icons/external-link';
-import IconGithub from '../../components/icons/IconGithub.astro';
-import ArrowLeft from '@lucide/astro/icons/arrow-left';
+// projects/[slug].astro — Halaman Detail Proyek Dinamis
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../../components/ui/Button.astro";
+import Badge from "../../components/ui/Badge.astro";
+import { Image } from "astro:assets";
+import ExternalLink from "@lucide/astro/icons/external-link";
+import IconGithub from "../../components/icons/IconGithub.astro";
+import ArrowLeft from "@lucide/astro/icons/arrow-left";
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
+  const projects = await getCollection("projects");
   return projects.map((project) => ({
     params: { slug: project.id },
     props: { project },
@@ -18,37 +18,53 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { title, description, technologies, category, liveUrl, githubUrl, thumbnail, publishDate, status } =
-  project.data;
+const {
+  title,
+  description,
+  technologies,
+  category,
+  liveUrl,
+  githubUrl,
+  thumbnail,
+  publishDate,
+  status,
+} = project.data;
 
 const { Content } = await render(project);
 
 function formatDate(date: Date): string {
-  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+  const monthNames = [
+    'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+    'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+  ];
+  return `${date.getDate()} ${monthNames[date.getMonth()]} ${date.getFullYear()}`;
 }
+
+const statusLabels: Record<string, string> = {
+  completed: 'Selesai',
+  'in-progress': 'Sedang Berjalan',
+  archived: 'Diarsipkan',
+};
 ---
 
-<BaseLayout
-  title={title}
-  description={description}
->
+<BaseLayout title={title} description={description}>
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-    <!-- Back to projects button -->
+    <!-- Tombol Kembali -->
     <div class="reveal mb-8">
       <Button href="/projects" size="sm" variant="ghost">
         <ArrowLeft size={14} />
-        <span>Back to Projects</span>
+        <span>Kembali ke Proyek</span>
       </Button>
     </div>
 
-    <!-- Header Block -->
+    <!-- Header Proyek -->
     <header class="reveal mb-10">
       <div class="flex items-center gap-2 mb-3">
         <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-indigo-500/10 border border-indigo-500/30 text-cyan-300">
           {category}
         </span>
         <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-900 border border-slate-800 text-slate-400">
-          {status === 'completed' ? 'Completed' : status === 'in-progress' ? 'In Progress' : 'Archived'}
+          {statusLabels[status] ?? status}
         </span>
       </div>
 
@@ -61,21 +77,21 @@ function formatDate(date: Date): string {
       </p>
 
       <div class="mt-4 text-xs font-mono text-slate-400">
-        <span>Published: {formatDate(publishDate)}</span>
+        <span>Dipublikasikan: {formatDate(publishDate)}</span>
       </div>
 
-      <!-- Action Links -->
+      <!-- Tautan Aksi -->
       <div class="mt-6 flex flex-wrap gap-3">
         {liveUrl && (
           <Button href={liveUrl} size="md" variant="gradient" external>
             <ExternalLink size={15} />
-            <span>Live Demonstration</span>
+            <span>Demo Langsung</span>
           </Button>
         )}
         {githubUrl && (
           <Button href={githubUrl} size="md" variant="outline" external>
             <IconGithub size={15} />
-            <span>Source Code</span>
+            <span>Kode Sumber</span>
           </Button>
         )}
       </div>
@@ -85,7 +101,7 @@ function formatDate(date: Date): string {
     <div class="reveal mb-10 rounded-2xl overflow-hidden border border-slate-800 shadow-2xl aspect-video bg-slate-950">
       <Image
         src={thumbnail}
-        alt={`Screenshot of ${title}`}
+        alt={`Tangkapan layar ${title}`}
         class="w-full h-full object-cover"
         width={1200}
         height={675}
@@ -95,7 +111,7 @@ function formatDate(date: Date): string {
     <!-- Tech Stack Pill Box -->
     <section class="reveal mb-10 p-6 glass-card rounded-2xl border border-slate-800">
       <h2 class="text-xs font-mono font-bold text-slate-400 mb-3 uppercase tracking-wider">
-        Architecture & Technologies Used
+        Arsitektur & Teknologi yang Digunakan
       </h2>
       <div class="flex flex-wrap gap-2">
         {technologies.map((tech) => (
@@ -109,17 +125,17 @@ function formatDate(date: Date): string {
       <Content />
     </article>
 
-    <!-- Bottom Navigation -->
+    <!-- Navigasi Bawah -->
     <div class="mt-12 pt-8 border-t border-slate-800 flex justify-between items-center">
       <Button href="/projects" size="sm" variant="outline">
         <ArrowLeft size={14} />
-        <span>All Projects</span>
+        <span>Semua Proyek</span>
       </Button>
       <div class="flex gap-2">
         {liveUrl && (
           <Button href={liveUrl} size="sm" variant="primary" external>
             <ExternalLink size={13} />
-            <span>Live Demo</span>
+            <span>Demo Langsung</span>
           </Button>
         )}
       </div>

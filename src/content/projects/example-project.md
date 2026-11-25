@@ -1,6 +1,6 @@
 ---
-title: "Example Portfolio Project"
-description: "A brief description of this project — what it does and who it's for."
+title: "Proyek Portofolio Percontohan"
+description: "Deskripsi singkat mengenai proyek ini — fungsi utama dan target penggunanya."
 category: "Web App"
 thumbnail: "../../assets/images/projects/placeholder.svg"
 technologies: ["Astro", "TypeScript", "Tailwind CSS"]
@@ -12,36 +12,36 @@ status: "completed"
 order: 1
 ---
 
-## Overview
+## Ringkasan Proyek
 
-Replace this section with a summary of what the project does, the main value it provides, and who it targets.
+Bagian ini merangkum fungsionalitas utama proyek, nilai manfaat yang dihadirkan, serta target pengguna yang dituju.
 
-## Background
+## Latar Belakang
 
-Describe the context or backstory behind this project — what motivated you to build it.
+Menjelaskan konteks atau latar belakang di balik pembuatan proyek ini — apa yang memotivasi pengembangan solusi ini.
 
-## Problem Statement
+## Rumusan Masalah
 
-Explain the specific problem or challenge this project addresses.
+Menguraikan tantangan atau masalah spesifik yang diselesaikan oleh proyek ini.
 
-## Objectives
+## Tujuan
 
-- Objective 1
-- Objective 2
-- Objective 3
+- Sasaran 1
+- Sasaran 2
+- Sasaran 3
 
-## Solution
+## Solusi
 
-Describe the solution you built and the key decisions you made during development.
+Menjelaskan solusi arsitektur yang dibangun serta keputusan teknis penting yang diambil selama proses pengembangan.
 
-## Development Process
+## Proses Pengembangan
 
-Walk through how you approached building the project: planning, design, development, and testing phases.
+Menjelaskan tahapan pengembangan proyek: perencanaan, perancangan antarmuka, pengkodean, dan pengujian.
 
-## Challenges
+## Tantangan
 
-Describe any significant technical or design challenges you encountered and how you solved them.
+Menjelaskan kendala teknis atau tantangan desain yang dihadapi serta langkah penyelesaian yang diterapkan.
 
-## Results
+## Hasil & Pencapaian
 
-Share any measurable outcomes, lessons learned, or feedback received.
+Membagikan hasil yang dapat diukur, pelajaran berharga yang diperoleh, atau umpan balik yang diterima.

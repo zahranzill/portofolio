@@ -1,77 +1,63 @@
 ---
-// projects/index.astro — Projects Page (/projects)
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import SectionHeading from "../../components/ui/SectionHeading.astro";
-import ProjectCard from "../../components/projects/ProjectCard.astro";
-import { getCollection } from "astro:content";
-import { profile } from "../../data/profile";
+// projects/index.astro — Halaman Proyek (/projects)
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import ProjectCard from '../../components/projects/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+import { profile } from '../../data/profile';
 
-const allProjects = await getCollection("projects");
+const allProjects = await getCollection('projects');
 const projects = allProjects.sort(
-  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99),
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
 );
 
-const categories = ["All", ...new Set(projects.map((p) => p.data.category))];
+const rawCategories = [...new Set(projects.map((p) => p.data.category))];
+const categories = ['Semua', ...rawCategories];
 ---
 
 <BaseLayout
-  title="Projects"
-  description={`Portfolio of software and web projects by ${profile.name}. Explore full-stack apps, CLI utilities, and services.`}
+  title="Proyek"
+  description={`Portofolio proyek perangkat lunak dan aplikasi web oleh ${profile.name}. Jelajahi aplikasi full-stack, utilitas CLI, dan layanan web.`}
 >
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
     <div class="reveal">
       <SectionHeading
-        title="Project Showcase"
-        subtitle="A collection of applications, systems, and open-source projects I've built."
+        title="Galeri Proyek"
+        subtitle="Koleksi aplikasi, sistem, dan proyek open-source yang telah saya rancang dan bangun."
       />
     </div>
 
-    <!-- Category Filter Buttons -->
-    <div
-      class="reveal mb-10 flex flex-wrap gap-2"
-      role="group"
-      aria-label="Filter projects by category"
-    >
+    <!-- Tombol Filter Kategori -->
+    <div class="reveal mb-10 flex flex-wrap gap-2" role="group" aria-label="Filter proyek berdasarkan kategori">
       {categories.map((cat) => (
         <button
           type="button"
           class:list={[
-            "filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium border transition-all duration-200 cursor-pointer",
-            cat === "All"
-              ? "bg-gradient-to-r from-indigo-600 to-cyan-500 text-white border-transparent shadow-lg shadow-indigo-600/20"
-              : "bg-slate-900/80 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-white",
+            'filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium border transition-all duration-200 cursor-pointer',
+            cat === 'Semua'
+              ? 'bg-gradient-to-r from-indigo-600 to-cyan-500 text-white border-transparent shadow-lg shadow-indigo-600/20'
+              : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-white',
           ]}
-          data-filter={cat}
-          aria-pressed={cat === "All" ? "true" : "false"}
+          data-filter={cat === 'Semua' ? 'All' : cat}
+          aria-pressed={cat === 'Semua' ? 'true' : 'false'}
         >
           {cat}
         </button>
       ))}
     </div>
 
-    <!-- Projects Grid -->
-    <div
-      id="projects-grid"
-      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-    >
+    <!-- Grid Proyek -->
+    <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {projects.map((project, i) => (
-        <div
-          class:list={["project-item reveal", `stagger-${Math.min(i + 1, 6)}`]}
-          data-category={project.data.category}
-        >
+        <div class:list={['project-item reveal', `stagger-${Math.min(i + 1, 6)}`]} data-category={project.data.category}>
           <ProjectCard project={project} />
         </div>
       ))}
     </div>
 
-    <!-- Empty state -->
-    <div
-      id="no-projects"
-      class="hidden py-24 text-center glass-card rounded-2xl border border-slate-800 mt-6"
-    >
-      <p class="text-slate-400 text-sm font-mono">
-        No projects found in this category.
-      </p>
+    <!-- Keadaan Kosong -->
+    <div id="no-projects" class="hidden py-24 text-center glass-card rounded-2xl border border-slate-800 mt-6">
+      <p class="text-slate-400 text-sm font-mono">Tidak ada proyek yang ditemukan dalam kategori ini.</p>
     </div>
   </div>
 </BaseLayout>
@@ -80,7 +66,8 @@ const categories = ["All", ...new Set(projects.map((p) => p.data.category))];
   function setupProjectFilter() {
     const filterBtns =
       document.querySelectorAll<HTMLButtonElement>(".filter-btn");
-    const projectItems = document.querySelectorAll<HTMLElement>(".project-item");
+    const projectItems =
+      document.querySelectorAll<HTMLElement>(".project-item");
     const noProjects = document.getElementById("no-projects");
 
     function applyFilter(selected: string) {
@@ -98,11 +85,13 @@ const categories = ["All", ...new Set(projects.map((p) => p.data.category))];
       filterBtns.forEach((btn) => {
         const isActive = btn.dataset["filter"] === selected;
         if (isActive) {
-          btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium border transition-all duration-200 cursor-pointer bg-gradient-to-r from-indigo-600 to-cyan-500 text-white border-transparent shadow-lg shadow-indigo-600/20';
-          btn.setAttribute('aria-pressed', 'true');
+          btn.className =
+            "filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium border transition-all duration-200 cursor-pointer bg-gradient-to-r from-indigo-600 to-cyan-500 text-white border-transparent shadow-lg shadow-indigo-600/20";
+          btn.setAttribute("aria-pressed", "true");
         } else {
-          btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium border transition-all duration-200 cursor-pointer bg-slate-900/80 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-white';
-          btn.setAttribute('aria-pressed', 'false');
+          btn.className =
+            "filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium border transition-all duration-200 cursor-pointer bg-slate-900/80 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-white";
+          btn.setAttribute("aria-pressed", "false");
         }
       });
     }
@@ -114,5 +103,5 @@ const categories = ["All", ...new Set(projects.map((p) => p.data.category))];
     });
   }
 
-  document.addEventListener('astro:page-load', setupProjectFilter);
+  document.addEventListener("astro:page-load", setupProjectFilter);
 </script>

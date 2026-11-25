@@ -2,7 +2,7 @@
 // Navbar.astro — Modern glassmorphism floating navbar with active state & quick contact CTA
 import { navLinks } from "../../data/navigation";
 import { profile } from "../../data/profile";
-import ArrowRight from "@lucide/astro/icons/arrow-right";
+import ArrowRight from '@lucide/astro/icons/arrow-right';
 
 const currentPath = Astro.url.pathname;
 
@@ -14,11 +14,12 @@ function isActive(href: string): boolean {
 
 <header class="sticky top-0 z-50 py-3 px-4 sm:px-6 lg:px-8">
   <div class="max-w-6xl mx-auto flex items-center justify-between px-4 sm:px-6 h-14 rounded-2xl bg-slate-900/70 border border-slate-800/80 shadow-2xl backdrop-blur-xl">
+    
     <!-- Logo / Personal Brand -->
     <a
       href="/"
       class="group flex items-center gap-2 font-bold text-base tracking-tight focus-visible:outline-indigo-400"
-      aria-label={`${profile.name} — Home`}
+      aria-label={`${profile.name} — Beranda`}
     >
       <span class="w-7 h-7 rounded-lg bg-gradient-to-tr from-indigo-600 via-purple-600 to-cyan-500 flex items-center justify-center text-white text-xs font-black shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
         Z
@@ -29,19 +30,19 @@ function isActive(href: string): boolean {
     </a>
 
     <!-- Desktop Navigation Links -->
-    <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
+    <nav class="hidden md:flex items-center gap-1" aria-label="Navigasi Utama">
       {navLinks.map((link) => {
         const active = isActive(link.href);
         return (
           <a
             href={link.href}
             class:list={[
-              "relative px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all duration-200",
+              'relative px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all duration-200',
               active
-                ? "text-white bg-indigo-500/15 border border-indigo-500/30 shadow-sm"
-                : "text-slate-400 hover:text-white hover:bg-slate-800/60",
+                ? 'text-white bg-indigo-500/15 border border-indigo-500/30 shadow-sm'
+                : 'text-slate-400 hover:text-white hover:bg-slate-800/60',
             ]}
-            aria-current={active ? "page" : undefined}
+            aria-current={active ? 'page' : undefined}
           >
             {link.label}
             {active && (
@@ -59,7 +60,7 @@ function isActive(href: string): boolean {
         href="/contact"
         class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs font-semibold shadow-md shadow-indigo-600/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
       >
-        <span>Let's Talk</span>
+        <span>Hubungi Saya</span>
         <ArrowRight size={13} />
       </a>
 
@@ -68,41 +69,18 @@ function isActive(href: string): boolean {
         id="mobile-menu-btn"
         type="button"
         class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
-        aria-label="Open navigation menu"
+        aria-label="Buka menu navigasi"
         aria-expanded="false"
         aria-controls="mobile-menu"
       >
-        <svg
-          id="icon-menu"
-          xmlns="http://www.w3.org/2000/svg"
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <line x1="4" y1="6" x2="20" y2="6" />
-          <line x1="4" y1="12" x2="20" y2="12" />
-          <line x1="4" y1="18" x2="20" y2="18" />
+        <svg id="icon-menu" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="6" x2="20" y2="6"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="18" x2="20" y2="18"/>
         </svg>
-        <svg
-          id="icon-close"
-          xmlns="http://www.w3.org/2000/svg"
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="hidden"
-        >
-          <line x1="18" y1="6" x2="6" y2="18" />
-          <line x1="6" y1="6" x2="18" y2="18" />
+        <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
         </svg>
       </button>
     </div>
@@ -112,7 +90,7 @@ function isActive(href: string): boolean {
   <div
     id="mobile-menu"
     class="hidden md:hidden mt-2 max-w-6xl mx-auto rounded-2xl bg-slate-900/95 border border-slate-800 shadow-2xl p-4 backdrop-blur-xl"
-    aria-label="Mobile navigation"
+    aria-label="Navigasi Mobile"
   >
     <ul class="flex flex-col gap-1.5" role="list">
       {navLinks.map((link) => (
@@ -120,10 +98,10 @@ function isActive(href: string): boolean {
           <a
             href={link.href}
             class:list={[
-              "block px-3 py-2 rounded-xl text-sm font-medium transition-colors",
+              'block px-3 py-2 rounded-xl text-sm font-medium transition-colors',
               isActive(link.href)
-                ? "bg-indigo-600/20 text-indigo-300 border border-indigo-500/30"
-                : "text-slate-300 hover:text-white hover:bg-slate-800/60",
+                ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30'
+                : 'text-slate-300 hover:text-white hover:bg-slate-800/60',
             ]}
             aria-current={isActive(link.href) ? "page" : undefined}
           >
@@ -136,7 +114,7 @@ function isActive(href: string): boolean {
           href="/contact"
           class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-sm font-semibold shadow-md"
         >
-          <span>Get in Touch</span>
+          <span>Hubungi Saya</span>
           <ArrowRight size={15} />
         </a>
       </li>
@@ -155,15 +133,15 @@ function isActive(href: string): boolean {
       const isOpen = menu?.classList.contains("hidden") === false;
 
       if (isOpen) {
-        menu?.classList.add('hidden');
-        btn.setAttribute('aria-expanded', 'false');
-        iconMenu?.classList.remove('hidden');
-        iconClose?.classList.add('hidden');
+        menu?.classList.add("hidden");
+        btn.setAttribute("aria-expanded", "false");
+        iconMenu?.classList.remove("hidden");
+        iconClose?.classList.add("hidden");
       } else {
-        menu?.classList.remove('hidden');
-        btn.setAttribute('aria-expanded', 'true');
-        iconMenu?.classList.add('hidden');
-        iconClose?.classList.remove('hidden');
+        menu?.classList.remove("hidden");
+        btn.setAttribute("aria-expanded", "true");
+        iconMenu?.classList.add("hidden");
+        iconClose?.classList.remove("hidden");
       }
     });
 
@@ -177,5 +155,5 @@ function isActive(href: string): boolean {
     });
   }
 
-  document.addEventListener('astro:page-load', setupMobileMenu);
+  document.addEventListener("astro:page-load", setupMobileMenu);
 </script>

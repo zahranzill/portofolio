@@ -3,12 +3,11 @@ import type { Certificate } from '../types/index';
 export const certificates: Certificate[] = [
   {
     id: 'cert-placeholder-1',
-    name: '[Certificate Name]',
-    issuer: '[Issuing Organization]',
-    issueDate: 'YYYY-MM',
+    name: '[Nama Sertifikasi / Pelatihan]',
+    issuer: '[Lembaga Penerbit Sertifikat]',
+    issueDate: '2024-05',
     credentialUrl: 'https://credential-verification-url.com',
     imageUrl: '/images/certificates/cert-placeholder.svg',
-    category: '[Cloud / Development / Design]',
+    category: '[Web Development / Cloud / Data]',
   },
-  // Add more certificates here following the same structure
 ];

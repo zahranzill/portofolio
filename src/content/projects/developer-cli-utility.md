@@ -1,6 +1,6 @@
 ---
 title: "Developer CLI Utility"
-description: "A lightweight command-line tool for scaffolding and automating project workflows."
+description: "Alat command-line ringan untuk scaffolding dan otomatisasi alur kerja proyek."
 category: "Tool"
 thumbnail: "../../assets/images/projects/placeholder.svg"
 technologies: ["Node.js", "TypeScript"]
@@ -12,36 +12,36 @@ status: "completed"
 order: 3
 ---
 
-## Overview
+## Ringkasan Proyek
 
-A developer ergonomics tool designed to speed up project initialization, template generation, and code quality checks from the terminal.
+Utilitas command-line (CLI) yang dirancang untuk mempercepat inisialisasi proyek, pembuatan template otomatis, dan pemeriksaan kualitas kode langsung dari terminal.
 
-## Background
+## Latar Belakang
 
-Automating repetitive setup steps eliminates human error and saves considerable engineering time across new client and internal projects.
+Mengotomatiskan langkah setup berulang dapat mengurangi kesalahan manusia dan menghemat waktu rekayasa yang signifikan pada proyek baru.
 
-## Problem Statement
+## Rumusan Masalah
 
-Manual directory scaffolding and repetitive boilerplate copying leads to inconsistencies across project setups.
+Scaffolding manual dan penyalinan boilerplate secara berulang sering menyebabkan inkonsistensi struktur antarproyek.
 
-## Objectives
+## Tujuan
 
-- Provide an interactive, guided prompt interface.
-- Support customizable project templates.
-- Ensure cross-platform compatibility across Windows, macOS, and Linux.
+- Menyediakan antarmuka terminal interaktif dengan panduan yang jelas.
+- Mendukung template proyek yang dapat dikustomisasi.
+- Memastikan kompatibilitas lintas platform (Windows, macOS, dan Linux).
 
-## Solution
+## Solusi
 
-Developed a TypeScript CLI leveraging fast terminal styling and modular template handlers for zero-friction setup.
+Mengembangkan CLI berbasis TypeScript dengan styling terminal yang cepat dan penanganan template modular untuk setup tanpa hambatan.
 
-## Development Process
+## Proses Pengembangan
 
-Iteratively built CLI commands, validated cross-platform path handling, and packaged the tool for easy distribution.
+Mengembangkan perintah CLI secara iteratif, memvalidasi penanganan path lintas platform, dan mengemas paket untuk kemudahan instalasi.
 
-## Challenges
+## Tantangan
 
-Handling operating system differences in path separators and file permissions gracefully.
+Menangani perbedaan pemisah path sistem operasi dan izin file (*file permissions*) dengan aman.
 
-## Results
+## Hasil & Pencapaian
 
-Reduced typical project setup time from 15 minutes to under 30 seconds.
+Memangkas waktu setup proyek tipikal dari 15 menit menjadi kurang dari 30 detik.

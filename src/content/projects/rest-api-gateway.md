@@ -1,6 +1,6 @@
 ---
 title: "RESTful API Gateway"
-description: "High-performance API gateway and caching layer with rate limiting and logging."
+description: "API gateway berkinerja tinggi dengan caching layer, rate limiting, dan structured logging."
 category: "API"
 thumbnail: "../../assets/images/projects/placeholder.svg"
 technologies: ["Node.js", "Express.js", "TypeScript"]
@@ -12,38 +12,38 @@ status: "in-progress"
 order: 4
 ---
 
-## Overview
+## Ringkasan Proyek
 
-A centralized API gateway designed to route requests, manage token authentication, enforce rate limits, and provide structured request telemetry.
+API gateway terpusat yang dirancang untuk merutekan request, mengelola autentikasi token, menerapkan pembatasan laju (*rate limiting*), dan menyediakan telemetri permintaan terstruktur.
 
-## Background
+## Latar Belakang
 
-As services grow, managing security policies and telemetry across individual endpoints becomes redundant and error-prone without an API gateway.
+Seiring bertambahnya layanan mikro, pengelolaan kebijakan keamanan dan telemetri di setiap endpoint menjadi redundan dan rentan kesalahan tanpa gateway terpusat.
 
-## Problem Statement
+## Rumusan Masalah
 
-Microservices require consistent authentication, rate limiting, and observability without duplicating logic across each independent service.
+Microservices membutuhkan autentikasi yang konsisten, rate limiting, dan observabilitas tanpa menduplikasi logika di setiap layanan independen.
 
-## Objectives
+## Tujuan
 
-- Centralize request validation and rate limiting.
-- Provide clear request logging and error handling.
-- Maintain minimal latency overhead.
+- Memusatkan validasi request dan pembatasan laju permintaan.
+- Menyediakan pencatatan log request dan penanganan error yang terstandarisasi.
+- Mempertahankan latensi overhead serendah mungkin.
 
-## Solution
+## Solusi
 
-Architected an Express middleware pipeline using TypeScript, implementing token verification and uniform response structures.
+Merancang pipeline middleware Express menggunakan TypeScript, menerapkan verifikasi token dan struktur response yang seragam.
 
-## Development Process
+## Proses Pengembangan
 
-1. Defined route routing tables and rate-limiting thresholds.
-2. Implemented error normalization middleware.
-3. Added end-to-end integration tests for error conditions.
+1. Menentukan tabel perutean (*routing tables*) dan batas ambang *rate limiting*.
+2. Mengimplementasikan middleware normalisasi error.
+3. Menambahkan pengujian integrasi end-to-end untuk berbagai skenario error.
 
-## Challenges
+## Tantangan
 
-Designing strict error models that preserve debugging details internally while exposing safe messages to external consumers.
+Merancang model error yang ketat untuk menyimpan detail debugging secara internal tanpa membocorkan data sensitif ke pengguna eksternal.
 
-## Results
+## Hasil & Pencapaian
 
-Standardized client response contracts across all backend endpoints with less than 5ms overhead.
+Menstandarisasi kontrak response klien di seluruh endpoint backend dengan overhead latensi kurang dari 5ms.

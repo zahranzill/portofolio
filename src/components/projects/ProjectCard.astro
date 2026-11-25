@@ -25,7 +25,7 @@ const { title, description, technologies, category, liveUrl, githubUrl, thumbnai
   <div class="relative aspect-video bg-slate-950 overflow-hidden border-b border-slate-800/80">
     <Image
       src={thumbnail}
-      alt={`Screenshot of ${title}`}
+      alt={`Tangkapan layar ${title}`}
       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
       width={800}
       height={450}
@@ -67,7 +67,7 @@ const { title, description, technologies, category, liveUrl, githubUrl, thumbnai
     <!-- Actions Bar -->
     <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between">
       <Button href={`/projects/${project.id}`} size="sm" variant="primary">
-        <span>View Details</span>
+        <span>Lihat Detail</span>
         <ArrowRight size={13} />
       </Button>
 
@@ -78,7 +78,7 @@ const { title, description, technologies, category, liveUrl, githubUrl, thumbnai
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-800/70 hover:bg-slate-700 border border-slate-700 transition-colors"
-            aria-label={`Live Demo of ${title}`}
+            aria-label={`Demo langsung ${title}`}
           >
             <ExternalLink size={12} />
             <span>Demo</span>
@@ -90,7 +90,7 @@ const { title, description, technologies, category, liveUrl, githubUrl, thumbnai
             target="_blank"
             rel="noopener noreferrer"
             class="p-1.5 rounded-lg text-slate-400 hover:text-white bg-slate-800/70 hover:bg-slate-700 border border-slate-700 transition-colors"
-            aria-label={`GitHub source code of ${title}`}
+            aria-label={`Kode sumber GitHub untuk ${title}`}
           >
             <IconGithub size={15} />
           </a>
