@@ -18,6 +18,21 @@ export const experiences: ExperienceItem[] = [
       'Peminatan: Pengembangan Web, Basis Data, IoT, dan Pengujian Perangkat Lunak, IT Support',
     ],
   },
+  {
+    id: 'pendidikan-smk-al-farisi',
+    type: 'education',
+    title: 'Teknik Komputer & Jaringan (TKJ)',
+    organization: 'SMK Al Farisi Leles',
+    location: 'Garut, Jawa Barat, Indonesia',
+    startDate: '2019',
+    endDate: '2022',
+    current: false,
+    description: 'Menempuh pendidikan kejuruan dengan spesialisasi Teknik Komputer & Jaringan. Mempelajari fondasi jaringan komputer, perakitan perangkat keras (hardware), instalasi sistem operasi, dan troubleshooting komputer.',
+    highlights: [
+      'Jurusan: Teknik Komputer & Jaringan (TKJ)',
+      'Kompetensi: Jaringan Komputer, Troubleshooting Komputer & Hardware',
+    ],
+  },
 
   // ── Program Magang (Internship) ───────────────────────────────────────────
   {

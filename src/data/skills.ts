@@ -7,7 +7,7 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: 'Laravel Framework', level: 'Advanced' },
       { name: 'PHP', level: 'Advanced' },
-      { name: 'HTML & CSS', level: 'Expert' },
+      { name: 'HTML & CSS', level: 'Advanced' },
       { name: 'Pengembangan Aplikasi Web', level: 'Advanced' },
       { name: 'Pengembangan Sistem Informasi', level: 'Advanced' },
     ],
