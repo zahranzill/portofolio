@@ -6,12 +6,16 @@ import Button from '../components/ui/Button.astro';
 import { profile } from '../data/profile';
 import Mail from '@lucide/astro/icons/mail';
 import MessageCircle from '@lucide/astro/icons/message-circle';
+import Copy from '@lucide/astro/icons/copy';
 import IconGithub from '../components/icons/IconGithub.astro';
 import IconLinkedin from '../components/icons/IconLinkedin.astro';
 import Download from '@lucide/astro/icons/download';
 import MapPin from '@lucide/astro/icons/map-pin';
 import ExternalLink from '@lucide/astro/icons/external-link';
 import Send from '@lucide/astro/icons/send';
+
+const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent('Diskusi Proyek - ' + profile.name)}`;
+const mailtoUrl = `mailto:${profile.email}?subject=${encodeURIComponent('Diskusi Proyek - ' + profile.name)}`;
 ---
 
 <BaseLayout
@@ -33,25 +37,46 @@ import Send from '@lucide/astro/icons/send';
         
         <!-- Kartu Email -->
         <div class="reveal glass-card rounded-2xl p-5 border border-slate-800 hover:border-indigo-500/40">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-3">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
               <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shrink-0">
                 <Mail size={20} />
               </div>
-              <div>
+              <div class="min-w-0">
                 <p class="text-[11px] font-mono font-semibold text-slate-400 uppercase tracking-wider">Email</p>
-                <a href={`mailto:${profile.email}`} class="text-sm font-semibold text-white hover:text-indigo-300 transition-colors">
+                <a
+                  href={gmailComposeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-sm font-semibold text-white hover:text-indigo-300 transition-colors truncate block"
+                  title="Kirim email via Gmail Web"
+                >
                   {profile.email}
                 </a>
               </div>
             </div>
             
-            <a
-              href={`mailto:${profile.email}`}
-              class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-md shadow-indigo-600/20 transition-all"
-            >
-              Kirim
-            </a>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                data-copy-email={profile.email}
+                class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-semibold border border-slate-700 transition-all flex items-center gap-1.5"
+                title="Salin alamat email"
+              >
+                <Copy size={13} class="shrink-0" />
+                <span class="copy-text">Salin</span>
+              </button>
+              <a
+                href={gmailComposeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-md shadow-indigo-600/20 transition-all flex items-center gap-1"
+                title="Buka langsung di Gmail Web"
+              >
+                <span>Kirim</span>
+                <ExternalLink size={12} />
+              </a>
+            </div>
           </div>
         </div>
 
@@ -175,16 +200,22 @@ import Send from '@lucide/astro/icons/send';
             <span>Kirim Pesan Cepat</span>
           </h3>
           <p class="text-xs text-slate-400 leading-relaxed mb-4">
-            Ingin berdiskusi atau menawarkan kerja sama? Hubungi saya langsung melalui email atau chat WhatsApp resmi.
+            Ingin berdiskusi atau menawarkan kerja sama? Hubungi saya langsung melalui Gmail, chat WhatsApp, atau salin alamat email.
           </p>
           <div class="flex flex-wrap gap-2.5">
+            <!-- 1. Buka Gmail Web (Bisa dibuka di semua peramban) -->
             <a
-              href={`mailto:${profile.email}?subject=Diskusi%20Proyek%20-%20Muhamad%20Zahran%20Zillulah`}
-              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition-colors"
+              href={gmailComposeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-md shadow-indigo-600/20 transition-all"
             >
               <Mail size={14} />
-              <span>Buka Aplikasi Email</span>
+              <span>Buka Gmail</span>
+              <ExternalLink size={12} class="opacity-80" />
             </a>
+
+            <!-- 2. Chat WhatsApp -->
             {profile.phone && (
               <a
                 href={`https://wa.me/62${profile.phone.replace(/^0/, '').replace(/[^0-9]/g, '')}?text=Halo%20Zahran,%20saya%20tertarik%20untuk%20berdiskusi%20tentang%20proyek.`}
@@ -196,6 +227,25 @@ import Send from '@lucide/astro/icons/send';
                 <span>Chat via WhatsApp</span>
               </a>
             )}
+
+            <!-- 3. Salin Email -->
+            <button
+              type="button"
+              data-copy-email={profile.email}
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-colors"
+            >
+              <Copy size={14} />
+              <span class="copy-text">Salin Email</span>
+            </button>
+
+            <!-- 4. Default Desktop Mail App (Mailto) -->
+            <a
+              href={mailtoUrl}
+              class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 text-xs font-medium hover:underline transition-colors"
+              title="Gunakan aplikasi email desktop bawaan (Outlook / Thunderbird / Apple Mail)"
+            >
+              <span>Aplikasi Email Desktop</span>
+            </a>
           </div>
         </div>
 
@@ -204,3 +254,47 @@ import Send from '@lucide/astro/icons/send';
     </div>
   </div>
 </BaseLayout>
+
+<!-- Script Copy to Clipboard dengan feedback visual -->
+<script>
+  function setupCopyEmail() {
+    const copyBtns = document.querySelectorAll<HTMLButtonElement>('[data-copy-email]');
+    copyBtns.forEach((btn) => {
+      btn.onclick = async () => {
+        const email = btn.getAttribute('data-copy-email') || '';
+        if (!email) return;
+
+        const textEl = btn.querySelector('.copy-text');
+        const origText = textEl?.textContent || 'Salin';
+
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(email);
+          } else {
+            const textarea = document.createElement('textarea');
+            textarea.value = email;
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+          }
+
+          if (textEl) textEl.textContent = '✓ Tersalin!';
+          btn.classList.add('border-emerald-500', 'text-emerald-400');
+
+          setTimeout(() => {
+            if (textEl) textEl.textContent = origText;
+            btn.classList.remove('border-emerald-500', 'text-emerald-400');
+          }, 2000);
+        } catch {
+          prompt('Salin alamat email berikut:', email);
+        }
+      };
+    });
+  }
+
+  document.addEventListener('astro:page-load', setupCopyEmail);
+  document.addEventListener('DOMContentLoaded', setupCopyEmail);
+</script>
