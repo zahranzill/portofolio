@@ -5,7 +5,6 @@ import SectionHeading from '../components/ui/SectionHeading.astro';
 import Button from '../components/ui/Button.astro';
 import { profile } from '../data/profile';
 import Mail from '@lucide/astro/icons/mail';
-import Phone from '@lucide/astro/icons/phone';
 import MessageCircle from '@lucide/astro/icons/message-circle';
 import IconGithub from '../components/icons/IconGithub.astro';
 import IconLinkedin from '../components/icons/IconLinkedin.astro';
@@ -62,33 +61,30 @@ import Send from '@lucide/astro/icons/send';
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-3">
                 <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
-                  <Phone size={20} />
+                  <MessageCircle size={20} />
                 </div>
                 <div>
-                  <p class="text-[11px] font-mono font-semibold text-slate-400 uppercase tracking-wider">Telepon / WhatsApp</p>
-                  <a href={`tel:${profile.phone.replace(/[^0-9+]/g, '')}`} class="text-sm font-semibold text-white hover:text-emerald-300 transition-colors">
+                  <p class="text-[11px] font-mono font-semibold text-slate-400 uppercase tracking-wider">WhatsApp</p>
+                  <a
+                    href={`https://wa.me/62${profile.phone.replace(/^0/, '').replace(/[^0-9]/g, '')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-sm font-semibold text-white hover:text-emerald-300 transition-colors"
+                  >
                     {profile.phone}
                   </a>
                 </div>
               </div>
               
-              <div class="flex items-center gap-2">
-                <a
-                  href={`https://wa.me/62${profile.phone.replace(/^0/, '').replace(/[^0-9]/g, '')}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-md shadow-emerald-600/20 transition-all flex items-center gap-1.5"
-                >
-                  <MessageCircle size={13} />
-                  <span>Chat</span>
-                </a>
-                <a
-                  href={`tel:${profile.phone.replace(/[^0-9+]/g, '')}`}
-                  class="hidden sm:inline-flex px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-all"
-                >
-                  Panggil
-                </a>
-              </div>
+              <a
+                href={`https://wa.me/62${profile.phone.replace(/^0/, '').replace(/[^0-9]/g, '')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-md shadow-emerald-600/20 transition-all flex items-center gap-1.5"
+              >
+                <MessageCircle size={13} />
+                <span>Chat</span>
+              </a>
             </div>
           </div>
         )}
