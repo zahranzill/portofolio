@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bgCertiport" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1324"/>
+      <stop offset="50%" stop-color="#0f1f3d"/>
+      <stop offset="100%" stop-color="#07101e"/>
+    </linearGradient>
+    <linearGradient id="goldBadge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="sealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#bgCertiport)"/>
+
+  <!-- Border Frame -->
+  <rect x="24" y="24" width="752" height="402" rx="16" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <rect x="32" y="32" width="736" height="386" rx="12" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="6,6" opacity="0.6"/>
+
+  <!-- Header: IT Information Technology Specialist -->
+  <g transform="translate(60, 60)">
+    <rect x="0" y="0" width="34" height="34" rx="8" fill="#0284c7"/>
+    <text x="17" y="23" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="18" text-anchor="middle">it</text>
+    <text x="44" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-weight="700" font-size="10" letter-spacing="3">INFORMATION TECHNOLOGY</text>
+    <text x="44" y="30" fill="#f8fafc" font-family="system-ui, sans-serif" font-weight="800" font-size="14" letter-spacing="4">SPECIALIST</text>
+  </g>
+
+  <!-- Seal Emblem (Top Right) -->
+  <g transform="translate(670, 85)">
+    <circle cx="0" cy="0" r="42" fill="url(#sealGrad)" stroke="#38bdf8" stroke-width="2"/>
+    <polygon points="0,-18 5,-5 18,-5 8,4 12,17 0,9 -12,17 -8,4 -18,-5 -5,-5" fill="#ffffff"/>
+    <text x="0" y="26" fill="#bae6fd" font-family="system-ui, sans-serif" font-weight="700" font-size="7" text-anchor="middle" letter-spacing="1">CERTIFIED</text>
+  </g>
+
+  <!-- Recipient & Title -->
+  <text x="60" y="150" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">Sertifikasi Resmi Terakreditasi Pearson VUE</text>
+  <text x="60" y="185" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="800" font-size="28" letter-spacing="0.5">Muhamad Zahran Zillulah</text>
+  <text x="60" y="215" fill="#38bdf8" font-family="system-ui, sans-serif" font-weight="600" font-size="16">Information Technology Specialist: Databases</text>
+
+  <!-- Badges / Scores -->
+  <g transform="translate(60, 245)">
+    <!-- Score Badge -->
+    <rect x="0" y="0" width="165" height="38" rx="8" fill="#064e3b" stroke="#059669" stroke-width="1.5"/>
+    <text x="14" y="16" fill="#6ee7b7" font-family="system-ui, sans-serif" font-weight="600" font-size="10">SKOR KELULUSAN</text>
+    <text x="14" y="31" fill="#ecfdf5" font-family="system-ui, sans-serif" font-weight="800" font-size="14">957 / 1000 (PASS)</text>
+
+    <!-- Credential ID Badge -->
+    <rect x="180" y="0" width="160" height="38" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="194" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-weight="600" font-size="10">KODE VERIFIKASI</text>
+    <text x="194" y="31" fill="#f8fafc" font-family="monospace" font-weight="700" font-size="13">C9DF-Dwzr</text>
+
+    <!-- Expiry Badge -->
+    <rect x="355" y="0" width="180" height="38" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="369" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-weight="600" font-size="10">MASA BERLAKU</text>
+    <text x="369" y="31" fill="#f8fafc" font-family="system-ui, sans-serif" font-weight="700" font-size="12">Juli 2025 – Juli 2030</text>
+  </g>
+
+  <!-- Competencies List -->
+  <g transform="translate(60, 315)">
+    <text x="0" y="0" fill="#64748b" font-family="system-ui, sans-serif" font-size="11" font-weight="600">KOMPETENSI TERUJI:</text>
+    <text x="0" y="20" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">✓ Database Design (100%)  •  ✓ Data Manipulation (100%)  •  ✓ Troubleshooting (100%)</text>
+    <text x="0" y="38" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">✓ Data Retrieval (97%)  •  ✓ Database Object Management (88%)</text>
+  </g>
+
+  <!-- Footer Partners -->
+  <g transform="translate(60, 388)">
+    <text x="0" y="18" fill="#94a3b8" font-family="system-ui, sans-serif" font-weight="800" font-size="14" letter-spacing="2">CERTIPORT</text>
+    <text x="120" y="18" fill="#64748b" font-family="system-ui, sans-serif" font-size="11">|</text>
+    <text x="135" y="18" fill="#94a3b8" font-family="system-ui, sans-serif" font-weight="700" font-size="14" letter-spacing="1">Pearson VUE</text>
+    <text x="680" y="18" fill="#38bdf8" font-family="monospace" font-size="11" text-anchor="end">verify.certiport.com</text>
+  </g>
+</svg>

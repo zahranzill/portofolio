@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bgBritish" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="50%" stop-color="#141c3a"/>
+      <stop offset="100%" stop-color="#072026"/>
+    </linearGradient>
+    <linearGradient id="shieldTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#bgBritish)"/>
+
+  <!-- Border Frame -->
+  <rect x="24" y="24" width="752" height="402" rx="16" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <rect x="32" y="32" width="736" height="386" rx="12" fill="none" stroke="#0d9488" stroke-width="1" stroke-dasharray="6,6" opacity="0.4"/>
+
+  <!-- British Council 4-dot Logo (Top Left) -->
+  <g transform="translate(60, 55)">
+    <circle cx="6" cy="6" r="4.5" fill="#f8fafc"/>
+    <circle cx="18" cy="6" r="4.5" fill="#f8fafc"/>
+    <circle cx="6" cy="18" r="4.5" fill="#f8fafc"/>
+    <circle cx="18" cy="18" r="4.5" fill="#f8fafc"/>
+    <text x="32" y="11" fill="#f8fafc" font-family="system-ui, sans-serif" font-weight="800" font-size="12" letter-spacing="1">BRITISH</text>
+    <text x="32" y="23" fill="#f8fafc" font-family="system-ui, sans-serif" font-weight="800" font-size="12" letter-spacing="1">COUNCIL</text>
+    <text x="140" y="18" fill="#14b8a6" font-family="system-ui, sans-serif" font-weight="800" font-size="16">EnglishScore</text>
+  </g>
+
+  <!-- Shield Badge (Right Side) -->
+  <g transform="translate(650, 150)">
+    <path d="M 0,-70 L 45,-45 L 45,30 C 45,65 0,85 0,85 C 0,85 -45,65 -45,30 L -45,-45 Z" fill="url(#shieldTeal)" stroke="#2dd4bf" stroke-width="2"/>
+    <text x="0" y="2" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="34" text-anchor="middle">479</text>
+    <text x="0" y="24" fill="#ccfbf1" font-family="system-ui, sans-serif" font-weight="700" font-size="11" text-anchor="middle">CEFR B2</text>
+  </g>
+
+  <!-- Recipient & Details -->
+  <text x="60" y="140" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">This is to certify that</text>
+  <text x="60" y="175" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="800" font-size="28" letter-spacing="0.5">Muhamad Zahran Zillulah</text>
+  <text x="60" y="205" fill="#2dd4bf" font-family="system-ui, sans-serif" font-weight="700" font-size="18">CEFR B2 • Upper Intermediate</text>
+  <text x="60" y="228" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13">EnglishScore Core Skills Test</text>
+
+  <!-- Section Scores Grid -->
+  <g transform="translate(60, 260)">
+    <!-- Reading -->
+    <rect x="0" y="0" width="115" height="42" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+    <text x="12" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9" font-weight="600">READING</text>
+    <text x="12" y="33" fill="#2dd4bf" font-family="system-ui, sans-serif" font-size="15" font-weight="800">533</text>
+
+    <!-- Grammar -->
+    <rect x="125" y="0" width="115" height="42" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+    <text x="137" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9" font-weight="600">GRAMMAR</text>
+    <text x="137" y="33" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="15" font-weight="800">464</text>
+
+    <!-- Vocabulary -->
+    <rect x="250" y="0" width="115" height="42" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+    <text x="262" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9" font-weight="600">VOCABULARY</text>
+    <text x="262" y="33" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="15" font-weight="800">464</text>
+
+    <!-- Listening -->
+    <rect x="375" y="0" width="115" height="42" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+    <text x="387" y="16" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9" font-weight="600">LISTENING</text>
+    <text x="387" y="33" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="15" font-weight="800">454</text>
+  </g>
+
+  <!-- Verification Code & Valid Date -->
+  <g transform="translate(60, 335)">
+    <rect x="0" y="0" width="220" height="32" rx="6" fill="#064e3b" stroke="#059669" stroke-width="1"/>
+    <text x="12" y="20" fill="#34d399" font-family="system-ui, sans-serif" font-size="11" font-weight="700">✓ Verified: Code f432498fc647</text>
+
+    <text x="240" y="20" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Valid from: 16 Feb 2026</text>
+  </g>
+
+  <!-- Footer -->
+  <g transform="translate(60, 395)">
+    <text x="0" y="12" fill="#64748b" font-family="system-ui, sans-serif" font-size="11">Accredited and endorsed by British Council &amp; ITG</text>
+    <text x="680" y="12" fill="#14b8a6" font-family="monospace" font-size="11" text-anchor="end">englishscore.com/verify</text>
+  </g>
+</svg>

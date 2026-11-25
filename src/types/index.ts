@@ -74,6 +74,10 @@ export interface Certificate {
   credentialUrl?: string;
   imageUrl?: string;
   category?: string;
+  credentialId?: string;
+  score?: string;
+  description?: string;
+  pdfUrl?: string;
 }
 
 // ── Navigation ───────────────────────────────────────────────────────────────
