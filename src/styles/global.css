@@ -176,24 +176,6 @@ body {
   border-radius: 8px;
 }
 
-/* ── Skip to content ── */
-.skip-to-content {
-  position: absolute;
-  transform: translateY(-100%);
-  left: 1rem;
-  top: 1rem;
-  background: #6366f1;
-  color: white;
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  font-weight: 600;
-  z-index: 9999;
-  transition: transform 150ms ease;
-}
-.skip-to-content:focus {
-  transform: translateY(0);
-}
-
 /* ── Gradient Typography ── */
 .gradient-text-indigo {
   background: linear-gradient(135deg, #a5b4fc 0%, #818cf8 40%, #c084fc 100%);
